@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>You're invited — Eat at Six</title>
+<meta name="description" content="See what's being served, share allergies, pick a song, and send photos for the big screen.">
+<meta name="theme-color" content="#0B1120">
+<style>
+:root{
+  --bg:#0B1120; --bg-2:#0F1930; --bg-3:#131F3A;
+  --card:#16213A; --card-2:#1A2748;
+  --edge:#263453; --edge-gold:#8A6E2E;
+  --ink:#F6EFDD; --ink-2:#D8D0BC; --muted:#9AA6BC;
+  --gold:#E8B84B; --gold-2:#F2CE7A; --gold-deep:#C99A35;
+  --green:#9BCB8A; --cream:#F3EAD3;
+  --danger:#E88B7D;
+  --r-sm:10px; --r-md:16px; --r-lg:22px;
+  --shadow:0 18px 50px rgba(0,0,0,.45);
+  --font-serif:"Iowan Old Style",Palatino,"Palatino Linotype",Georgia,serif;
+  --font-sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-sans);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:640px;margin:0 auto;padding:28px 20px 64px}
+.wordmark{font-family:var(--font-serif);font-size:20px;font-weight:700;color:var(--ink);text-decoration:none}
+.wordmark em{color:var(--gold);font-style:normal}
+header.top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:30px}
+header.top span{color:var(--muted);font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+h1{font-family:var(--font-serif);font-weight:600;line-height:1.12;letter-spacing:-.01em;font-size:clamp(30px,7.5vw,42px);margin:0 0 10px}
+h2{font-family:var(--font-serif);font-weight:600;font-size:22px;margin:0 0 12px}
+p{margin:0 0 12px}
+.muted{color:var(--muted)}
+.gold{color:var(--gold)}
+.serve{font-family:var(--font-serif);font-size:20px;color:var(--gold-2);margin-bottom:4px}
+.date{color:var(--muted);margin-bottom:22px}
+.note{background:var(--bg-3);border:1px solid var(--edge);border-left:3px solid var(--gold);border-radius:var(--r-sm);padding:14px 16px;margin:0 0 26px;font-style:italic;color:var(--ink-2)}
+.card{background:var(--card);border:1px solid var(--edge);border-radius:var(--r-lg);padding:22px;margin-bottom:22px;box-shadow:var(--shadow)}
+.menu-group{margin-bottom:16px}
+.menu-group:last-child{margin-bottom:0}
+.menu-group h3{font-family:var(--font-serif);font-size:14px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin:0 0 8px;font-weight:600}
+.menu-group ul{list-style:none;margin:0;padding:0}
+.menu-group li{padding:7px 0;border-bottom:1px solid var(--edge);font-size:18px}
+.menu-group li:last-child{border-bottom:none}
+label{display:block;font-weight:600;margin:18px 0 6px;font-size:15px}
+label:first-of-type{margin-top:0}
+.help{color:var(--muted);font-size:14px;margin:0 0 8px;font-weight:400}
+input[type=text],textarea{width:100%;background:var(--bg-2);border:1px solid var(--edge);border-radius:var(--r-sm);color:var(--ink);font:inherit;font-size:16px;padding:12px 14px}
+input[type=text]:focus,textarea:focus{outline:2px solid var(--gold-deep);outline-offset:1px;border-color:var(--gold-deep)}
+textarea{min-height:84px;resize:vertical}
+.row-fields{display:flex;gap:8px;margin-bottom:8px}
+.row-fields input{flex:1;min-width:0}
+.btn{display:inline-block;border:none;cursor:pointer;font:inherit;font-weight:700;border-radius:999px;padding:14px 26px;background:var(--gold);color:#1A1405;text-decoration:none}
+.btn:active{background:var(--gold-deep)}
+.btn[disabled]{opacity:.55;cursor:wait}
+.btn-ghost{background:transparent;color:var(--gold-2);border:1px solid var(--edge-gold);padding:9px 18px;font-weight:600;font-size:15px}
+.btn-block{width:100%;text-align:center;font-size:18px;padding:16px}
+.add-row{margin:2px 0 6px}
+.file-label{display:inline-block;cursor:pointer}
+input[type=file]{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+.photo-list{list-style:none;margin:12px 0 0;padding:0}
+.photo-list li{margin-bottom:10px;font-size:14px;color:var(--ink-2)}
+.photo-bar{height:6px;background:var(--bg-2);border-radius:3px;margin-top:4px;overflow:hidden}
+.photo-bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .15s}
+.photo-done{color:var(--green)}
+.photo-fail{color:var(--danger)}
+.state{text-align:center;padding:38px 10px}
+.state .big{font-size:44px;display:block;margin-bottom:14px}
+.err{background:#3A1D1D;border:1px solid #6E3535;color:#F3C4BC;border-radius:var(--r-sm);padding:12px 14px;margin-bottom:16px;display:none}
+.summary-list{list-style:none;margin:0 0 8px;padding:0;text-align:left}
+.summary-list li{padding:6px 0;border-bottom:1px solid var(--edge)}
+.summary-list li:last-child{border-bottom:none}
+footer{margin-top:38px;text-align:center;color:var(--muted);font-size:14px}
+footer a{color:var(--gold-2)}
+.spinner{width:34px;height:34px;border:3px solid var(--edge);border-top-color:var(--gold);border-radius:50%;margin:26px auto;animation:spin 0.9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="wordmark" href="https://eatatsix.com/">Eat at <em>Six</em></a>
+    <span>You're invited</span>
+  </header>
+
+  <main id="app" aria-live="polite">
+    <div class="state" id="state-loading">
+      <div class="spinner" role="status" aria-label="Loading"></div>
+      <p class="muted">Setting the table…</p>
+    </div>
+  </main>
+
+  <footer>
+    <p>Sent with <a href="https://eatatsix.com/">Eat at Six</a> — dinner, on time.</p>
+  </footer>
+</div>
+
+<script>
+"use strict";
+/* ============================================================
+   CONFIG — filled in when the Supabase project exists.
+   SUPABASE_URL:   the project URL, e.g. https://abcd1234.supabase.co
+   SUPABASE_ANON_KEY: the project's anon/public key (safe to ship —
+   the database's row-level security is what protects the data).
+   While either is empty, the page shows its friendly
+   "Invites open soon" state and makes no network calls.
+   ============================================================ */
+const CONFIG = {
+  SUPABASE_URL: "",
+  SUPABASE_ANON_KEY: "",
+  PHOTO_BUCKET: "guest-photos"
+};
+
+const app = document.getElementById("app");
+const configured = CONFIG.SUPABASE_URL.trim() !== "" && CONFIG.SUPABASE_ANON_KEY.trim() !== "";
+
+function esc(s){
+  return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  }[c]));
+}
+
+function dinnerCode(){
+  const q = new URLSearchParams(location.search).get("code");
+  if (q) return q.trim().toUpperCase();
+  const parts = location.pathname.split("/").filter(Boolean);
+  const last = parts[parts.length - 1] || "";
+  if (last && last !== "g" && last !== "index.html") return last.trim().toUpperCase();
+  return "";
+}
+
+function showSoon(){
+  app.innerHTML = `
+    <div class="state">
+      <span class="big" aria-hidden="true">🍽️</span>
+      <h1>Invites open soon</h1>
+      <p class="muted">This dinner's page isn't quite ready yet.<br>
+      Check back a little closer to the day — everything you need will be here:
+      the menu, a place to share allergies, and a song request or two.</p>
+    </div>`;
+}
+
+function showNotFound(){
+  app.innerHTML = `
+    <div class="state">
+      <span class="big" aria-hidden="true">🕯️</span>
+      <h1>We can't find that dinner</h1>
+      <p class="muted">This invite link doesn't match a dinner — it may have
+      expired (links live until two days after the meal) or the code may be
+      mistyped. Ask your host to send the link again.</p>
+    </div>`;
+}
+
+function showLoadError(){
+  app.innerHTML = `
+    <div class="state">
+      <span class="big" aria-hidden="true">🍽️</span>
+      <h1>Something's gone sideways</h1>
+      <p class="muted">The dinner page wouldn't load. Give it a moment and
+      <a class="gold" href="${esc(location.href)}">try again</a> — your host
+      still has you on the list.</p>
+    </div>`;
+}
+
+async function fetchDinner(code){
+  const res = await fetch(CONFIG.SUPABASE_URL + "/rest/v1/rpc/get_dinner", {
+    method: "POST",
+    headers: {
+      "apikey": CONFIG.SUPABASE_ANON_KEY,
+      "Authorization": "Bearer " + CONFIG.SUPABASE_ANON_KEY,
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({ p_code: code })
+  });
+  if (!res.ok) throw new Error("dinner fetch failed: " + res.status);
+  const rows = await res.json();
+  return Array.isArray(rows) && rows.length ? rows[0] : null;
+}
+
+function menuHTML(menu){
+  if (!Array.isArray(menu) || !menu.length) return "";
+  // Menu shape from the app: [{ title: "Mains" | null, dishNames: [...] }]
+  // A flat ["Dish", ...] array is also tolerated.
+  const groups = [];
+  if (typeof menu[0] === "string") {
+    groups.push({ title: null, dishNames: menu });
+  } else {
+    for (const s of menu) groups.push({ title: s.title || null, dishNames: s.dishNames || s.dishes || [] });
+  }
+  const inner = groups.filter(g => g.dishNames.length).map(g => `
+    <div class="menu-group">
+      ${g.title ? `<h3>${esc(g.title)}</h3>` : ""}
+      <ul>${g.dishNames.map(d => `<li>${esc(d)}</li>`).join("")}</ul>
+    </div>`).join("");
+  if (!inner) return "";
+  return `<section class="card"><h2>What's being served</h2>${inner}</section>`;
+}
+
+function showDinner(d){
+  const serve = new Date(d.serve_at);
+  const timeFmt = new Intl.DateTimeFormat(undefined, { hour: "numeric", minute: "2-digit" });
+  const dateFmt = new Intl.DateTimeFormat(undefined, { weekday: "long", month: "long", day: "numeric" });
+  const hostLine = d.host_name
+    ? `You're invited — ${esc(d.host_name)} is cooking`
+    : "You're invited";
+
+  app.innerHTML = `
+    <h1>${hostLine}</h1>
+    <p class="serve">Dinner's at ${esc(timeFmt.format(serve))}</p>
+    <p class="date">${esc(dateFmt.format(serve))}</p>
+    ${d.note ? `<p class="note">${esc(d.note)}</p>` : ""}
+    ${menuHTML(d.menu)}
+
+    <form id="rsvp" class="card" novalidate>
+      <h2>Tell the cook</h2>
+      <div class="err" id="form-err" role="alert"></div>
+
+      <label for="f-name">Your name</label>
+      <input type="text" id="f-name" autocomplete="name" placeholder="So the cook knows who's coming" required>
+
+      <label>Allergies</label>
+      <p class="help">So the cook can keep you safe. One per line — add as many as you need.</p>
+      <div id="allergy-rows">
+        <div class="row-fields"><input type="text" class="allergy" placeholder="e.g. peanuts"></div>
+      </div>
+      <p class="add-row"><button type="button" class="btn btn-ghost" id="add-allergy">+ Add another allergy</button></p>
+
+      <label for="f-requests">Requests</label>
+      <p class="help">A seat by the window, a dish you're dreaming of, a toast you'd like to make — anything.</p>
+      <textarea id="f-requests" placeholder="Anything the cook should know?"></textarea>
+
+      <label>What you're bringing</label>
+      <p class="help">Bringing a dish or a bottle? It joins the table — the cook just won't schedule it.</p>
+      <div id="bringing-rows">
+        <div class="row-fields">
+          <input type="text" class="bring-item" placeholder="e.g. a green salad">
+          <input type="text" class="bring-note" placeholder="Note (optional)">
+        </div>
+      </div>
+      <p class="add-row"><button type="button" class="btn btn-ghost" id="add-bringing">+ Add another</button></p>
+
+      <label>Pick a song</label>
+      <p class="help">Suggest something for the dinner playlist — your host plays the queue on the night.</p>
+      <div id="song-rows">
+        <div class="row-fields">
+          <input type="text" class="song-title" placeholder="Song title">
+          <input type="text" class="song-artist" placeholder="Artist">
+        </div>
+      </div>
+      <p class="add-row"><button type="button" class="btn btn-ghost" id="add-song">+ Add another song</button></p>
+
+      <label>Photos for the big screen</label>
+      <p class="help">Add photos and they'll play on screen during dinner.
+      Anyone with this invite link can see them.</p>
+      <label class="file-label btn btn-ghost" for="f-photos">Choose photos</label>
+      <input type="file" id="f-photos" accept="image/*" multiple>
+      <ul class="photo-list" id="photo-list"></ul>
+      <p class="help" id="photo-count" hidden></p>
+
+      <p style="margin-top:24px">
+        <button type="submit" class="btn btn-block" id="submit-btn">Send to the cook</button>
+      </p>
+    </form>`;
+
+  wireForm(d, serve);
+}
+
+/* ---------- repeatable rows ---------- */
+function addRow(containerId, html){
+  const c = document.getElementById(containerId);
+  const div = document.createElement("div");
+  div.className = "row-fields";
+  div.innerHTML = html;
+  c.appendChild(div);
+  const first = div.querySelector("input");
+  if (first) first.focus();
+}
+
+/* ---------- photo uploads ---------- */
+const photos = []; // { name, status: 'uploading'|'done'|'failed', url }
+function uploadPhoto(code, file, li, bar){
+  const safe = file.name.replace(/[^\w.\-]+/g, "-");
+  const path = code + "/" + Date.now() + "-" + Math.random().toString(36).slice(2, 8) + "-" + safe;
+  const entry = { name: file.name, status: "uploading", path };
+  photos.push(entry);
+  const xhr = new XMLHttpRequest();
+  xhr.open("POST", CONFIG.SUPABASE_URL + "/storage/v1/object/" + CONFIG.PHOTO_BUCKET + "/" + path);
+  xhr.setRequestHeader("apikey", CONFIG.SUPABASE_ANON_KEY);
+  xhr.setRequestHeader("Authorization", "Bearer " + CONFIG.SUPABASE_ANON_KEY);
+  xhr.setRequestHeader("Content-Type", file.type || "application/octet-stream");
+  xhr.upload.onprogress = e => {
+    if (e.lengthComputable) bar.style.width = Math.round(e.loaded / e.total * 100) + "%";
+  };
+  xhr.onload = () => {
+    if (xhr.status >= 200 && xhr.status < 300) {
+      entry.status = "done";
+      li.querySelector(".photo-state").innerHTML = ` <span class="photo-done">— added ✓</span>`;
+      bar.style.width = "100%";
+    } else {
+      entry.status = "failed";
+      li.querySelector(".photo-state").innerHTML = ` <span class="photo-fail">— didn't upload; it won't hold up your reply</span>`;
+    }
+    updatePhotoCount();
+  };
+  xhr.onerror = () => {
+    entry.status = "failed";
+    li.querySelector(".photo-state").innerHTML = ` <span class="photo-fail">— didn't upload; it won't hold up your reply</span>`;
+    updatePhotoCount();
+  };
+  xhr.send(file);
+}
+function updatePhotoCount(){
+  const el = document.getElementById("photo-count");
+  const done = photos.filter(p => p.status === "done").length;
+  if (!photos.length) { el.hidden = true; return; }
+  el.hidden = false;
+  el.textContent = done === 1 ? "1 photo added for the big screen."
+    : done + " photos added for the big screen.";
+}
+
+function wireForm(d, serve){
+  const code = d.code;
+  document.getElementById("add-allergy").addEventListener("click", () =>
+    addRow("allergy-rows", `<input type="text" class="allergy" placeholder="e.g. shellfish">`));
+  document.getElementById("add-bringing").addEventListener("click", () =>
+    addRow("bringing-rows", `<input type="text" class="bring-item" placeholder="e.g. a bottle of red">
+                             <input type="text" class="bring-note" placeholder="Note (optional)">`));
+  document.getElementById("add-song").addEventListener("click", () =>
+    addRow("song-rows", `<input type="text" class="song-title" placeholder="Song title">
+                         <input type="text" class="song-artist" placeholder="Artist">`));
+
+  document.getElementById("f-photos").addEventListener("change", e => {
+    const list = document.getElementById("photo-list");
+    for (const file of e.target.files) {
+      const li = document.createElement("li");
+      li.innerHTML = `${esc(file.name)}<span class="photo-state"></span>
+        <div class="photo-bar"><i></i></div>`;
+      list.appendChild(li);
+      uploadPhoto(code, file, li, li.querySelector(".photo-bar i"));
+    }
+    e.target.value = "";
+  });
+
+  document.getElementById("rsvp").addEventListener("submit", async e => {
+    e.preventDefault();
+    const errBox = document.getElementById("form-err");
+    const btn = document.getElementById("submit-btn");
+    const name = document.getElementById("f-name").value.trim();
+    if (!name) {
+      errBox.style.display = "block";
+      errBox.textContent = "The cook needs your name — everything else is optional.";
+      document.getElementById("f-name").focus();
+      return;
+    }
+    const allergies = [...document.querySelectorAll(".allergy")]
+      .map(i => i.value.trim()).filter(Boolean);
+    const bringing = [...document.querySelectorAll("#bringing-rows .row-fields")]
+      .map(r => ({
+        item: r.querySelector(".bring-item").value.trim(),
+        note: r.querySelector(".bring-note").value.trim()
+      }))
+      .filter(b => b.item)
+      .map(b => b.note ? { item: b.item, note: b.note } : { item: b.item });
+    const songs = [...document.querySelectorAll("#song-rows .row-fields")]
+      .map(r => ({
+        title: r.querySelector(".song-title").value.trim(),
+        artist: r.querySelector(".song-artist").value.trim()
+      }))
+      .filter(s => s.title || s.artist);
+
+    btn.disabled = true;
+    btn.textContent = "Sending…";
+    errBox.style.display = "none";
+    try {
+      const res = await fetch(CONFIG.SUPABASE_URL + "/rest/v1/responses", {
+        method: "POST",
+        headers: {
+          "apikey": CONFIG.SUPABASE_ANON_KEY,
+          "Authorization": "Bearer " + CONFIG.SUPABASE_ANON_KEY,
+          "Content-Type": "application/json",
+          "Prefer": "return=minimal"
+        },
+        body: JSON.stringify({
+          dinner_code: code,
+          guest_name: name,
+          allergies,
+          requests: document.getElementById("f-requests").value.trim(),
+          bringing,
+          songs
+        })
+      });
+      if (!res.ok) throw new Error("submit failed: " + res.status);
+      showThanks(d, serve, { name, allergies, bringing, songs,
+        photoCount: photos.filter(p => p.status === "done").length });
+    } catch (err) {
+      btn.disabled = false;
+      btn.textContent = "Send to the cook";
+      errBox.style.display = "block";
+      errBox.textContent = "That didn't send — your answers are still here. Check your connection and try once more.";
+    }
+  });
+}
+
+function showThanks(d, serve, r){
+  const timeFmt = new Intl.DateTimeFormat(undefined, { hour: "numeric", minute: "2-digit" });
+  const dateFmt = new Intl.DateTimeFormat(undefined, { weekday: "long", month: "long", day: "numeric" });
+  const bits = [];
+  if (r.allergies.length) bits.push(`<li><strong>Allergies noted:</strong> ${r.allergies.map(esc).join(", ")}</li>`);
+  if (r.bringing.length) bits.push(`<li><strong>You're bringing:</strong> ${r.bringing.map(b => esc(b.item)).join(", ")}</li>`);
+  if (r.songs.length) bits.push(`<li><strong>On the playlist:</strong> ${r.songs.map(s => esc(s.title || s.artist)).join(", ")}</li>`);
+  if (r.photoCount) bits.push(`<li><strong>${r.photoCount} photo${r.photoCount === 1 ? "" : "s"}</strong> headed for the big screen</li>`);
+  app.innerHTML = `
+    <div class="state">
+      <span class="big" aria-hidden="true">🥂</span>
+      <h1>You're on the list, ${esc(r.name.split(" ")[0])}</h1>
+      <p class="serve">Dinner's at ${esc(timeFmt.format(serve))}</p>
+      <p class="date">${esc(dateFmt.format(serve))}${d.host_name ? ` — ${esc(d.host_name)} is cooking` : ""}</p>
+    </div>
+    ${bits.length ? `<section class="card"><h2>What the cook has</h2><ul class="summary-list">${bits.join("")}</ul></section>` : ""}
+    <p class="muted" style="text-align:center">Changed your mind about anything? Just reply to your host's text.</p>`;
+  window.scrollTo({ top: 0 });
+}
+
+/* ---------- boot ---------- */
+(async function(){
+  if (!configured) { showSoon(); return; }
+  const code = dinnerCode();
+  if (!code) { showNotFound(); return; }
+  try {
+    const d = await fetchDinner(code);
+    if (!d) { showNotFound(); return; }
+    showDinner(d);
+  } catch (err) {
+    showLoadError();
+  }
+})();
+</script>
+</body>
+</html>
