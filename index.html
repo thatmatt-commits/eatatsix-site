@@ -199,6 +199,13 @@ html.scrub-on .tl-step.serve.is-lit .tl-dot{box-shadow:0 0 0 7px rgba(155,203,13
 .feature h3{font-size:22px;margin-bottom:7px}
 .feature p{color:var(--ink-2);margin:0;font-size:16px;max-width:640px}
 .feature .tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--gold);margin-bottom:11px;border:1px solid var(--edge-gold);padding:4px 9px;border-radius:99px}
+.duo-grid{display:grid;grid-template-columns:1fr;gap:22px;max-width:880px;margin:0 auto}
+@media(min-width:861px){.duo-grid{grid-template-columns:1fr 1fr}}
+.duo-card{background:linear-gradient(180deg,var(--card-2),var(--card));border:1px solid var(--edge);border-radius:var(--r-lg);padding:30px 32px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.duo-card h3{font-size:22px;margin-bottom:7px}
+.duo-card p{color:var(--ink-2);margin:0;font-size:16px}
+.duo-card .tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--gold);margin-bottom:11px;border:1px solid var(--edge-gold);padding:4px 9px;border-radius:99px}
+.duo-card .crease{position:absolute;top:0;bottom:0;left:50%;width:1px;background:linear-gradient(180deg,transparent,var(--edge-gold),transparent);opacity:.55;pointer-events:none}
 @media(min-width:861px){
   .feature{position:sticky;top:calc(84px + var(--si,0)*14px)}
 }
@@ -756,6 +763,19 @@ footer{border-top:1px solid var(--edge);padding:44px 0 50px;background:var(--bg-
           <div class="frame"><img class="pos-captain" src="assets/captain_happy.webp" alt="The Captain the penguin, smiling" width="384" height="768" /></div>
           <div class="body"><h3>The Captain</h3><p class="role">Host of the reveal</p><p>All bow tie and ceremony, the Captain treats serving time like opening night — and never lifts the lid a minute early.</p><div class="voice-row"><button class="voice-btn" type="button" data-voice="assets/captain_greeting.mp3" aria-pressed="false" aria-label="Play the Captain's recorded greeting"><svg class="vb-play" width="11" height="11" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1.2v9.6c0 .8.9 1.3 1.6.9l7.4-4.8c.6-.4.6-1.4 0-1.8L3.6.3C2.9-.1 2 .4 2 1.2Z" fill="currentColor"/></svg><span class="vb-bars" aria-hidden="true"><i></i><i></i><i></i></span><span class="vb-label">Hear his greeting</span></button><button class="voice-btn" type="button" data-voice="assets/captain_dinner_served.mp3" aria-pressed="false" aria-label="Play the Captain's dinner-is-served call"><svg class="vb-play" width="11" height="11" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1.2v9.6c0 .8.9 1.3 1.6.9l7.4-4.8c.6-.4.6-1.4 0-1.8L3.6.3C2.9-.1 2 .4 2 1.2Z" fill="currentColor"/></svg><span class="vb-bars" aria-hidden="true"><i></i><i></i><i></i></span><span class="vb-label">The dinner call</span></button></div></div>
         </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- MADE FOR iPHONE DUO -->
+  <section id="duo" class="band-gold" aria-label="Made for iPhone Duo">
+    <div class="wrap">
+      <div class="section-head rv"><hr class="rule" /><p class="eyebrow">Made for iPhone Duo</p><h2>Built for the fold</h2><p>On Apple&rsquo;s foldable, Eat at Six treats the hinge as a kitchen tool, not a seam to hide. Prop it, lay it flat, tent it, snap it shut — the app takes a new shape for each part of the evening.</p></div>
+      <div class="duo-grid">
+        <div class="duo-card rv" style="--d:0s"><span class="tag">Propped open</span><h3>Counter Laptop cook mode</h3><p>Half-open on the counter like a tiny laptop: the step you are on fills the raised screen, big enough to read from across the kitchen, while the flat screen below becomes a control deck — done, next, timers — with targets sized for floury hands.</p></div>
+        <div class="duo-card rv" style="--d:.1s"><span class="crease" aria-hidden="true"></span><span class="tag">Open flat</span><h3>The Crease Is the Now-Line</h3><p>Laid flat, the plan&rsquo;s timeline pins the physical fold to this very moment. Finished steps sit behind the crease; everything still to come waits ahead of it. Dinner crosses the fold, dish by dish.</p></div>
+        <div class="duo-card rv" style="--d:.2s"><span class="tag">Tented</span><h3>Two-Faced Tent</h3><p>Tent it on the pass and the Duo faces both ways at once: your side shows the next step, while the table&rsquo;s side shows your guests the menu and the countdown to the next course.</p></div>
+        <div class="duo-card rv" style="--d:.3s"><span class="tag">Closed</span><h3>A timer instrument, shut</h3><p>Fold it closed and the cover screen takes over: the next alarm and the countdown to serving, at a glance — so the phone can ride in your pocket while the kitchen keeps its own time.</p></div>
       </div>
     </div>
   </section>
