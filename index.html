@@ -1,0 +1,1359 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="description" content="Eat at Six is a dinner-timing app for iPhone. Set your serving time, pick your dishes, and get a plan that lands everything ready together." />
+<meta name="theme-color" content="#0B1120" />
+<meta property="og:title" content="Eat at Six — Dinner, all ready at once" />
+<meta property="og:description" content="Set your serving time, pick your dishes, and Eat at Six works backwards from that moment — so everything lands hot at the table, together." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://eatatsix.com/" />
+<meta property="og:image" content="https://eatatsix.com/assets/og-image.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Six the octopus rings the dinner bell beside Pronto the tortoise and the Captain the penguin — Eat at Six: we eat at six, everything ready together." />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Eat at Six — Dinner, all ready at once" />
+<meta name="twitter:description" content="Set your serving time, pick your dishes, and Eat at Six works backwards from that moment — so everything lands hot at the table, together." />
+<meta name="twitter:image" content="https://eatatsix.com/assets/og-image.jpg" />
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+<link rel="icon" type="image/png" href="assets/apple-touch-icon.png" />
+<title>Eat at Six — Dinner, on time.</title>
+<script>(function(){try{var r=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;if(!r&&'IntersectionObserver' in window){document.documentElement.classList.add('js-reveal');document.documentElement.classList.add('scrub-on');}}catch(e){}})();</script>
+<style>
+/* ============ TOKENS ============ */
+:root{
+  --bg:#0B1120; --bg-2:#0F1930; --bg-3:#131F3A;
+  --card:#16213A; --card-2:#1A2748;
+  --edge:#263453; --edge-gold:#8A6E2E;
+  --ink:#F6EFDD; --ink-2:#D8D0BC; --muted:#9AA6BC;
+  --gold:#E8B84B; --gold-2:#F2CE7A; --gold-deep:#C99A35;
+  --green:#9BCB8A; --cream:#F3EAD3;
+  --r-sm:10px; --r-md:16px; --r-lg:22px; --r-xl:28px;
+  --shadow:0 18px 50px rgba(0,0,0,.45);
+  --shadow-lift:0 28px 70px rgba(0,0,0,.55);
+  --ease:cubic-bezier(.22,1,.36,1);
+  --font-serif:"Iowan Old Style",Palatino,"Palatino Linotype",Georgia,serif;
+  --font-sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-sans);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3{font-family:var(--font-serif);font-weight:600;line-height:1.08;margin:0;letter-spacing:-.01em}
+p{margin:0 0 1em}
+a{color:var(--gold)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:4px}
+img,video{display:block;max-width:100%}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px;position:relative}
+::selection{background:var(--gold);color:#1A1405}
+section{scroll-margin-top:78px}
+
+/* cursor glow */
+#glow{position:fixed;top:0;left:0;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;pointer-events:none;z-index:1;background:radial-gradient(circle,rgba(232,184,75,.13) 0%,rgba(232,184,75,.05) 38%,transparent 68%);transform:translate(-999px,-999px);will-change:transform}
+@media(hover:none),(pointer:coarse){#glow{display:none}}
+
+/* scroll progress hairline */
+#progress{position:fixed;top:0;left:0;height:2px;width:100%;background:linear-gradient(90deg,var(--gold-deep),var(--gold-2));transform-origin:0 50%;transform:scaleX(0);z-index:60}
+
+/* ============ NAV ============ */
+header.nav{position:sticky;top:0;z-index:50;background:rgba(11,17,32,.88);border-bottom:1px solid var(--edge);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.nav-inner{max-width:1120px;margin:0 auto;padding:0 22px;min-height:62px;display:flex;align-items:center;gap:20px}
+.wordmark{font-family:var(--font-serif);font-size:21px;font-weight:700;color:var(--ink);text-decoration:none;white-space:nowrap}
+.wordmark b{color:var(--gold)}
+nav.links{display:flex;gap:2px;margin-left:auto;flex-wrap:wrap}
+nav.links a{color:var(--ink-2);text-decoration:none;font-size:15px;padding:8px 11px;border-radius:8px;min-height:36px;display:inline-flex;align-items:center;transition:color .25s,background .25s}
+nav.links a:hover{color:var(--ink);background:rgba(255,255,255,.05)}
+.soon-pill{font-size:13px;font-weight:700;color:#1A1405;background:var(--gold);border-radius:999px;padding:6px 13px;white-space:nowrap;animation:pulseGold 3.2s ease-in-out infinite}
+@keyframes pulseGold{0%,100%{box-shadow:0 0 0 0 rgba(232,184,75,.45)}50%{box-shadow:0 0 0 7px rgba(232,184,75,0)}}
+
+/* ============ REVEALS (visible by default; hidden state only under html.js-reveal) ============ */
+.rv{opacity:1;transform:none}
+html.js-reveal .rv{opacity:0;transform:translateY(26px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:var(--d,0s)}
+html.js-reveal .rv.rv-left{transform:translateX(-30px)}
+html.js-reveal .rv.rv-right{transform:translateX(30px)}
+html.js-reveal .rv.rv-scale{transform:scale(.94) translateY(14px)}
+html.js-reveal .rv.in{opacity:1;transform:none}
+html.js-reveal.reveal-all .rv{opacity:1;transform:none;transition-delay:0s}
+.no-motion .rv{opacity:1!important;transform:none!important;transition:none}
+
+/* ============ HERO ============ */
+.hero{position:relative;padding:52px 0 30px;text-align:center;overflow:hidden}
+.orb{position:absolute;border-radius:50%;pointer-events:none;will-change:transform;filter:blur(2px)}
+.orb-a{width:560px;height:560px;top:-220px;left:50%;margin-left:-460px;background:radial-gradient(circle,rgba(232,184,75,.17),transparent 65%)}
+.orb-b{width:420px;height:420px;top:120px;right:-140px;background:radial-gradient(circle,rgba(38,52,83,.75),transparent 70%)}
+.orb-c{width:300px;height:300px;bottom:-120px;left:-100px;background:radial-gradient(circle,rgba(232,184,75,.08),transparent 65%)}
+.hero-clock{font-family:var(--font-serif);font-size:15px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:18px;position:relative}
+.hero h1{font-size:clamp(52px,9vw,92px);line-height:.98;position:relative}
+.hero h1 .w{display:inline-block;opacity:1;transform:none}
+html.js-reveal .hero h1 .w{opacity:0;transform:translateY(34px) rotate(1.5deg);animation:wordUp 1s var(--ease) forwards;animation-delay:calc(var(--i)*.12s)}
+.hero h1 em{color:var(--gold);font-style:normal}
+@keyframes wordUp{to{opacity:1;transform:none}}
+.hero .lede{max-width:640px;margin:20px auto 0;color:var(--ink-2);font-size:18.5px;position:relative}
+.hero .lede strong{color:var(--ink)}
+
+/* --- Triptych: the three hosts in motion, first thing on the page --- */
+.triptych{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:920px;margin:36px auto 0;text-align:left;position:relative}
+.trip-card{margin:0;background:var(--card);border:1px solid var(--edge);border-radius:var(--r-lg);overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--shadow);transition:transform .5s var(--ease),border-color .5s,box-shadow .5s;position:relative}
+.trip-card:hover{transform:translateY(-5px);border-color:var(--edge-gold);box-shadow:var(--shadow-lift)}
+.trip-media{position:relative;flex:none;aspect-ratio:4/5;background:#000;overflow:hidden}
+.trip-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.trip-cap{display:flex;justify-content:center;align-items:center;min-height:46px;padding:9px 10px;border-top:1px solid var(--edge);background:var(--card);text-align:center}
+.trip-cap b{font-size:16.5px;white-space:nowrap;line-height:1.2}
+.hero-cta{margin-top:26px;display:flex;flex-direction:column;align-items:center;gap:12px;position:relative}
+.store-note{display:inline-flex;align-items:center;gap:9px;background:var(--gold);color:#1A1405;border-radius:999px;padding:13px 24px;font-size:16px;font-weight:700;text-decoration:none;box-shadow:0 12px 32px rgba(232,184,75,.28);will-change:transform;transition:box-shadow .3s}
+.store-note:hover{box-shadow:0 16px 40px rgba(232,184,75,.4)}
+/* stats strip — three uniform columns, hairline dividers */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);margin:30px auto 0;padding-top:24px;max-width:760px;border-top:1px solid var(--edge);position:relative}
+.stat{display:flex;flex-direction:column;align-items:center;text-align:center;gap:7px;padding:0 14px}
+.stat+.stat{border-left:1px solid var(--edge)}
+.stat b{font-family:var(--font-serif);font-size:34px;font-weight:600;color:var(--gold);line-height:1}
+.stat>span{font-size:12.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);line-height:1.45}
+
+/* ============ MARQUEE ============ */
+.marquee-band{border-top:1px solid var(--edge);border-bottom:1px solid var(--edge);background:var(--bg-2);padding:22px 0;overflow:hidden;position:relative}
+.marquee-band::before,.marquee-band::after{content:"";position:absolute;top:0;bottom:0;width:90px;z-index:2;pointer-events:none}
+.marquee-band::before{left:0;background:linear-gradient(90deg,var(--bg-2),transparent)}
+.marquee-band::after{right:0;background:linear-gradient(-90deg,var(--bg-2),transparent)}
+.mq-shift{will-change:transform}
+.marquee{display:flex;gap:16px;width:max-content;animation:scrollX 46s linear infinite}
+.marquee-band:hover .marquee{animation-play-state:paused}
+@keyframes scrollX{to{transform:translateX(-50%)}}
+.mq-item{flex:none;width:230px;border-radius:var(--r-md);overflow:hidden;border:1px solid var(--edge);background:var(--card)}
+.mq-item img{width:100%;height:128px;object-fit:cover}
+.mq-item span{display:block;padding:9px 13px;font-size:14px;font-weight:600}
+
+/* ============ MANIFESTO (scroll word light-up) ============ */
+.manifesto{padding:88px 0 84px;text-align:center}
+.manifesto p{font-family:var(--font-serif);font-size:clamp(27px,4.6vw,44px);line-height:1.32;font-weight:600;max-width:880px;margin:0 auto;color:var(--ink)}
+.manifesto .gold{color:var(--gold)}
+.wl-w{opacity:1}
+html.scrub-on .wl-w{opacity:.45}
+
+/* ============ SECTIONS ============ */
+section{padding:84px 0;position:relative}
+section+section{border-top:1px solid var(--edge)}
+.band-gold{background:linear-gradient(180deg,#131B31,var(--bg-2))}
+.band-cream{background:var(--cream);color:#221C0E}
+.band-cream h2,.band-cream h3{color:#1D1809}
+.band-cream .section-head p{color:#5A5138}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+.band-cream .eyebrow{color:#8A6408}
+.section-head{max-width:660px;margin-bottom:42px}
+.section-head.center{margin-left:auto;margin-right:auto;text-align:center}
+.section-head h2{font-size:clamp(34px,5.5vw,52px);margin-bottom:12px}
+.section-head p{color:var(--ink-2);margin:0;font-size:17.5px}
+.rule{height:1px;background:linear-gradient(90deg,var(--gold),transparent);border:0;margin:0 0 26px;max-width:120px}
+
+/* ============ BACKWARDS TIMELINE (sticky + scroll-scrubbed) ============ */
+.tl-pin{position:relative}
+.timeline-card{background:linear-gradient(180deg,var(--card-2),var(--card));border:1px solid var(--edge);border-radius:var(--r-xl);padding:36px 34px 30px;box-shadow:var(--shadow)}
+.tl-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.tl-head h3{font-size:24px}
+.tl-serve{font-family:var(--font-serif);font-size:19px;color:var(--muted)}
+.tl-serve b{color:var(--gold);font-weight:600;font-variant-numeric:tabular-nums}
+.tl-note{color:var(--muted);font-size:15px;margin:0 0 30px}
+.tl-track{position:relative;margin:0 6px}
+.tl-line{position:absolute;top:9px;left:0;right:0;height:3px;background:var(--edge);border-radius:99px}
+.tl-fill{position:absolute;top:9px;right:0;height:3px;width:100%;background:linear-gradient(-90deg,var(--green),var(--gold));border-radius:99px;transform-origin:100% 50%;transform:scaleX(1)}
+.tl-steps{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;position:relative}
+.tl-step{opacity:1;transition:opacity .45s var(--ease)}
+html.scrub-on .tl-step{opacity:.62}
+html.scrub-on .tl-step.is-lit{opacity:1}
+.tl-dot{width:19px;height:19px;border-radius:50%;background:var(--bg);border:3px solid var(--gold);margin-bottom:14px;position:relative;z-index:1;transition:box-shadow .45s,background .45s}
+html.scrub-on .tl-step.is-lit .tl-dot{box-shadow:0 0 0 6px rgba(232,184,75,.16)}
+.tl-step.serve .tl-dot{border-color:var(--green);background:var(--green)}
+html.scrub-on .tl-step.serve.is-lit .tl-dot{box-shadow:0 0 0 7px rgba(155,203,138,.22)}
+.tl-step time{display:block;font-family:var(--font-serif);font-size:21px;color:var(--gold-2)}
+.tl-step.serve time{color:var(--green)}
+.tl-step b{display:block;font-size:16px;margin:2px 0 3px}
+.tl-step span{display:block;font-size:13.5px;color:var(--muted);line-height:1.45}
+.tl-foot{margin:26px 0 0;font-size:14px;color:var(--muted);border-top:1px solid var(--edge);padding-top:16px}
+@media(min-width:861px){
+  .tl-pin{padding-bottom:14vh}
+  .timeline-card{position:sticky;top:84px}
+}
+
+/* ============ HOW — offset steps ============ */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.step{background:var(--card);border:1px solid var(--edge);border-radius:var(--r-lg);padding:30px 26px;position:relative;overflow:hidden;transition:transform .5s var(--ease),border-color .5s}
+.step:hover{transform:translateY(-6px);border-color:var(--edge-gold)}
+.step:nth-child(2){transform:translateY(22px)}
+.step:nth-child(2):hover{transform:translateY(14px)}
+.step .big{font-family:var(--font-serif);font-size:74px;line-height:.9;color:transparent;-webkit-text-stroke:1.5px var(--gold-deep);opacity:.85;display:block;margin-bottom:14px}
+.step h3{font-size:22px;margin-bottom:8px}
+.step p{color:var(--ink-2);margin:0;font-size:16px}
+
+/* ============ DISHES ============ */
+.dish-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;perspective:900px}
+.dish{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--edge);border-radius:var(--r-md);overflow:hidden;transform-style:preserve-3d;will-change:transform;transition:box-shadow .4s}
+.dish:hover{box-shadow:var(--shadow)}
+.dish img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:var(--bg-2);border-bottom:1px solid var(--edge)}
+.dish .d-meta{display:flex;align-items:center;min-height:47px;padding:10px 14px}
+.dish .d-meta b{font-size:15px}
+
+/* ============ FEATURES — sticky stacking cards (desktop) ============ */
+.features{display:flex;flex-direction:column;gap:22px;max-width:880px;margin:0 auto}
+.feature{background:linear-gradient(180deg,var(--card-2),var(--card));border:1px solid var(--edge);border-radius:var(--r-lg);padding:30px 32px;box-shadow:0 -8px 30px rgba(0,0,0,.25)}
+.feature h3{font-size:22px;margin-bottom:7px}
+.feature p{color:var(--ink-2);margin:0;font-size:16px;max-width:640px}
+.feature .tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--gold);margin-bottom:11px;border:1px solid var(--edge-gold);padding:4px 9px;border-radius:99px}
+@media(min-width:861px){
+  .feature{position:sticky;top:calc(84px + var(--si,0)*14px)}
+}
+
+/* ============ HOSTS ============ */
+.host-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;perspective:1100px}
+.host-card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--edge);border-radius:var(--r-xl);overflow:hidden;transform-style:preserve-3d;will-change:transform;animation:floaty 7s ease-in-out infinite;animation-delay:var(--fd,0s);transition:border-color .5s}
+.host-card:hover{border-color:var(--edge-gold)}
+@keyframes floaty{0%,100%{translate:0 0}50%{translate:0 -7px}}
+.host-card .frame{aspect-ratio:1;overflow:hidden;background:var(--bg-2);border-bottom:1px solid var(--edge);position:relative}
+.host-card .frame img{width:100%;height:100%;object-fit:cover}
+.host-card .frame img.pos-captain{object-position:50% 10%}
+.host-card .body{padding:22px 24px 26px;flex:1}
+.host-card h3{font-size:26px}
+.host-card .role{color:var(--gold);font-size:14px;font-weight:600;margin:3px 0 10px}
+.host-card p{color:var(--ink-2);margin:0;font-size:15.5px}
+
+
+/* ============ PRICING (cream band) ============ */
+.pricing{display:grid;grid-template-columns:1fr 1.15fr;gap:20px;max-width:820px;margin:0 auto;align-items:stretch}
+.tier{background:#FFFDF6;border:1px solid #E3D9BC;border-radius:var(--r-xl);padding:32px 30px;color:#2A2413;box-shadow:0 14px 36px rgba(60,45,5,.10)}
+.tier.host-tier{background:#1B2745;color:var(--ink);border-color:var(--edge-gold);box-shadow:var(--shadow-lift);position:relative;overflow:hidden}
+.tier.host-tier::before{content:"";position:absolute;inset:0;background:radial-gradient(420px 200px at 85% -40px,rgba(232,184,75,.28),transparent 65%);pointer-events:none}
+.tier h3{font-size:23px}
+.tier.host-tier h3{color:var(--ink)}
+.tier .price{font-family:var(--font-serif);font-size:44px;margin:10px 0 2px;line-height:1}
+.tier .price small{font-size:16px;color:#8A8064;font-family:var(--font-sans)}
+.tier.host-tier .price small{color:var(--muted)}
+.tier .per{color:#7A7159;font-size:14.5px;margin:0 0 18px}
+.tier.host-tier .per{color:var(--muted)}
+.tier ul{list-style:none;margin:0;padding:0;position:relative}
+.tier li{padding:7px 0 7px 26px;position:relative;color:#4C452E;font-size:15.5px}
+.tier.host-tier li{color:var(--ink-2)}
+.tier li::before{content:"✓";position:absolute;left:0;top:7px;color:#8A6408;font-weight:700}
+.tier.host-tier li::before{color:var(--gold)}
+.tier .flag{display:inline-block;background:var(--gold);color:#1A1405;font-size:12.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;border-radius:999px;padding:5px 12px;margin-bottom:12px;position:relative}
+
+/* ============ PRIVACY + FOOTER ============ */
+.privacy-band{background:linear-gradient(135deg,var(--card-2),var(--card));border:1px solid var(--edge-gold);border-radius:var(--r-xl);padding:36px 34px;display:flex;gap:28px;align-items:center;flex-wrap:wrap;box-shadow:var(--shadow)}
+.privacy-band .copy{flex:1 1 420px}
+.privacy-band h2{font-size:28px;margin-bottom:8px}
+.privacy-band p{color:var(--ink-2);margin:0}
+.privacy-band .btn{flex:none;display:inline-flex;align-items:center;min-height:50px;background:var(--gold);color:#1A1405;font-weight:700;font-size:16px;text-decoration:none;border-radius:999px;padding:13px 26px;transition:transform .3s var(--ease),box-shadow .3s;will-change:transform}
+.privacy-band .btn:hover{box-shadow:0 14px 34px rgba(232,184,75,.35)}
+footer{border-top:1px solid var(--edge);padding:44px 0 50px;background:var(--bg-2)}
+.foot{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:flex-start}
+.foot .brand{font-family:var(--font-serif);font-size:23px;font-weight:700}
+.foot .brand b{color:var(--gold)}
+.foot p{color:var(--muted);font-size:14.5px;margin:6px 0 0;max-width:420px}
+.foot nav{display:flex;flex-direction:column;gap:2px}
+.foot nav .nav-label{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.foot nav a{color:var(--ink-2);text-decoration:none;font-size:15px;padding:6px 0;min-height:32px;display:inline-flex;align-items:center}
+.foot nav a:hover{color:var(--gold)}
+.foot .legal{width:100%;margin-top:8px;color:var(--muted);font-size:13.5px}
+
+/* ============ SOUND — opt-in music toggle + host voice buttons ============ */
+.sound-btn{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:80;width:54px;height:54px;border-radius:50%;border:1px solid var(--edge-gold);background:rgba(15,25,48,.92);color:var(--gold);display:grid;place-items:center;cursor:pointer;box-shadow:0 10px 28px rgba(0,0,0,.5);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:border-color .3s,background .3s,color .3s,transform .3s}
+.sound-btn:hover{border-color:var(--gold);transform:translateY(-2px)}
+.sound-btn .ic-on{display:none}
+.sound-btn.on{background:var(--gold);color:#1A1405;border-color:var(--gold)}
+.sound-btn.on .ic-on{display:block}
+.sound-btn.on .ic-off{display:none}
+.voice-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.voice-btn{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid var(--edge-gold);background:rgba(232,184,75,.07);color:var(--gold-2);font-size:14px;font-weight:600;cursor:pointer;font-family:var(--font-sans);transition:background .3s,border-color .3s,color .3s}
+.voice-btn:hover{border-color:var(--gold);background:rgba(232,184,75,.14)}
+.voice-btn .vb-bars{display:none;align-items:flex-end;gap:2px;height:12px}
+.voice-btn .vb-bars i{width:3px;height:5px;background:currentColor;border-radius:2px;animation:vbEq .7s ease-in-out infinite}
+.voice-btn .vb-bars i:nth-child(2){animation-delay:.18s}
+.voice-btn .vb-bars i:nth-child(3){animation-delay:.36s}
+@keyframes vbEq{0%,100%{height:4px}50%{height:12px}}
+.voice-btn.playing{background:var(--gold);color:#1A1405;border-color:var(--gold)}
+.voice-btn.playing .vb-bars{display:inline-flex}
+.voice-btn.playing .vb-play{display:none}
+/* voice-following glow — intensity driven by --voice-glow (0..1) from the real audio level */
+.host-card{--voice-glow:0}
+.host-card.is-speaking{border-color:rgba(232,184,75,calc(.28 + var(--voice-glow)*.72));box-shadow:0 0 calc(14px + var(--voice-glow)*44px) rgba(232,184,75,calc(var(--voice-glow)*.52)),0 18px 50px rgba(0,0,0,.45)}
+.host-card.is-speaking .frame{box-shadow:inset 0 0 calc(18px + var(--voice-glow)*36px) rgba(232,184,75,calc(var(--voice-glow)*.48)),inset 0 0 0 calc(1px + var(--voice-glow)*2px) rgba(232,184,75,calc(var(--voice-glow)*.9))}
+.host-card .frame::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;box-shadow:inset 0 0 0 2px rgba(242,206,122,.95),inset 0 0 30px rgba(232,184,75,.38)}
+.host-card.is-speaking .frame::after{opacity:var(--voice-glow)}
+@media(prefers-reduced-motion:reduce){
+  .host-card.is-speaking{box-shadow:var(--shadow);border-color:var(--edge)}
+  .host-card.is-speaking .frame{box-shadow:none}
+  .host-card .frame::after{display:none}
+}
+
+/* ============ TRY THE PLAN — interactive demo ============ */
+.demo{display:grid;grid-template-columns:1.08fr .92fr;gap:26px;align-items:start}
+.demo-controls{background:var(--card);border:1px solid var(--edge);border-radius:var(--r-xl);padding:24px 24px 20px;box-shadow:var(--shadow)}
+.demo-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.demo-label{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{font-family:var(--font-sans);font-size:15px;font-weight:600;color:var(--ink-2);background:var(--bg-2);border:1px solid var(--edge);border-radius:999px;padding:8px 16px;min-height:40px;cursor:pointer;transition:border-color .3s,color .3s,background .3s}
+.chip:hover{border-color:var(--edge-gold);color:var(--ink)}
+.chip.on{background:var(--gold);border-color:var(--gold);color:#1A1405}
+.demo-count{margin-left:auto;font-size:14px;color:var(--muted);white-space:nowrap}
+.demo-reset{font-family:var(--font-sans);font-size:13.5px;font-weight:600;color:var(--gold-2);background:none;border:1px solid var(--edge);border-radius:999px;padding:7px 13px;min-height:36px;cursor:pointer;transition:border-color .3s,color .3s}
+.demo-reset:hover{border-color:var(--gold);color:var(--gold)}
+.demo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:4px}
+.demo-group{grid-column:1/-1;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:12px 0 0}
+.demo-group:first-child{margin-top:0}
+.pick{position:relative;text-align:left;background:var(--bg-2);border:1px solid var(--edge);border-radius:var(--r-md);overflow:hidden;cursor:pointer;padding:0;font-family:var(--font-sans);color:var(--ink);display:flex;flex-direction:column;transition:border-color .3s,opacity .3s}
+.pick:hover{border-color:var(--edge-gold)}
+.pick img{width:100%;height:64px;object-fit:cover}
+.pick .pk-body{padding:8px 10px 9px}
+.pick .pk-body b{display:block;font-size:13.5px;line-height:1.25;font-weight:600}
+.pick .pk-body span{display:block;font-size:11.5px;color:var(--muted);margin-top:2px;line-height:1.3}
+.pick .pk-check{position:absolute;top:6px;right:6px;width:22px;height:22px;border-radius:50%;background:var(--gold);color:#1A1405;display:none;place-items:center;font-size:13px;font-weight:900;box-shadow:0 4px 10px rgba(0,0,0,.4)}
+.pick.sel{border-color:var(--gold)}
+.pick.sel .pk-check{display:grid}
+.pick.dim{opacity:.45}
+.demo-free{margin:16px 0 0;font-size:14px;color:var(--muted);border-top:1px solid var(--edge);padding-top:14px;transition:color .3s}
+.demo-free b{color:var(--gold-2);font-weight:600}
+.demo-free.flash{color:var(--ink)}
+.demo-free.flash b{color:var(--gold)}
+.demo-noscript{color:var(--muted);font-size:14.5px;margin:12px 0 0}
+.demo-plan{background:linear-gradient(180deg,var(--card-2),var(--card));border:1px solid var(--edge);border-radius:var(--r-xl);padding:24px 26px;box-shadow:var(--shadow)}
+@media(min-width:861px){.demo-plan{position:sticky;top:84px}}
+.demo-plan h3{font-size:22px}
+.demo-plan h3 span{color:var(--gold);font-size:16.5px;font-family:var(--font-sans);font-weight:600}
+.demo-steps{list-style:none;margin:16px 0 0;padding:0 0 0 22px;position:relative;display:flex;flex-direction:column;gap:15px}
+.demo-steps::before{content:"";position:absolute;left:7px;top:10px;bottom:10px;width:2px;background:linear-gradient(180deg,var(--gold-deep),var(--green));border-radius:99px;opacity:.75}
+.demo-step{position:relative;transition:opacity .5s var(--ease),transform .5s var(--ease)}
+.demo-step::before{content:"";position:absolute;left:-21px;top:4px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:3px solid var(--gold)}
+.demo-step.serve::before{border-color:var(--green);background:var(--green)}
+.demo-step time{font-family:var(--font-serif);font-size:16.5px;color:var(--gold-2);display:block;line-height:1.15;font-variant-numeric:tabular-nums}
+.demo-step.serve time{color:var(--green)}
+.demo-step b{display:block;font-size:15px}
+.demo-step span{display:block;font-size:13px;color:var(--muted);line-height:1.4}
+.demo-step .oven-note{margin-top:6px;font-size:12.5px;color:var(--gold-2);border:1px solid var(--edge-gold);background:rgba(232,184,75,.08);border-radius:8px;padding:6px 9px;line-height:1.45}
+.demo-step.pre{opacity:0;transform:translateY(10px)}
+.demo-empty{color:var(--muted);font-size:15px;margin:14px 0 0}
+@media(max-width:860px){
+  .demo{grid-template-columns:1fr}
+}
+@media(max-width:760px){
+  .demo-controls{padding:18px 16px 14px}
+  .demo-plan{padding:20px 18px}
+  .demo-grid{gap:8px}
+  .pick img{height:52px}
+  .pick .pk-body b{font-size:12.5px}
+  .demo-count{margin-left:0}
+}
+
+/* ============ IPHONE SHOWCASE — app tour in a phone ============ */
+.showcase{padding:52px 0 68px;overflow:hidden}
+.showcase-grid{display:grid;grid-template-columns:360px 1fr;gap:64px;align-items:center;max-width:960px;margin:0 auto}
+.phone-stage{position:relative;display:grid;place-items:center;padding:18px 0}
+.phone-glow{position:absolute;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(232,184,75,.20),transparent 65%);filter:blur(6px);pointer-events:none}
+.phone{position:relative;width:min(324px,84vw);aspect-ratio:9/19.2;background:#05070D;border-radius:50px;padding:11px;border:1px solid rgba(232,184,75,.42);box-shadow:0 34px 80px rgba(0,0,0,.62),0 0 0 1px rgba(0,0,0,.7),inset 0 0 0 2px #1C2742,0 0 44px rgba(232,184,75,.10)}
+.phone::before{content:"";position:absolute;inset:0;border-radius:50px;background:linear-gradient(135deg,rgba(242,206,122,.20),transparent 32%,transparent 72%,rgba(232,184,75,.10));pointer-events:none;z-index:3}
+.phone-island{position:absolute;top:23px;left:50%;transform:translateX(-50%);width:92px;height:26px;background:#000;border-radius:99px;z-index:5;border:1px solid rgba(255,255,255,.06)}
+.phone-screen{position:relative;height:100%;border-radius:40px;overflow:hidden;background:linear-gradient(180deg,#101A33,#0B1120 58%);display:flex;flex-direction:column}
+.phone-status{display:flex;justify-content:space-between;align-items:center;padding:14px 20px 6px 24px;font-size:12.5px;font-weight:700;color:var(--ink);flex:none}
+.phone-status .p-icons{display:flex;align-items:center;gap:6px;color:var(--ink-2);font-size:11px;letter-spacing:.04em}
+.phone-status .p-app{width:20px;height:20px;border-radius:6px;object-fit:cover;border:1px solid rgba(232,184,75,.5)}
+.tour{flex:1;overflow:hidden;position:relative;min-height:0}
+.tour-track{height:100%;display:flex;flex-direction:column;transition:transform .9s cubic-bezier(.22,1,.36,1);will-change:transform}
+.screen{flex:0 0 100%;height:100%;padding:10px 17px 14px;display:flex;flex-direction:column;overflow:hidden}
+.screen .s-eyebrow{font-size:10.5px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:5px}
+.screen h3{font-size:24px;line-height:1.08;margin-bottom:6px}
+.screen .s-sub{font-size:13px;color:var(--muted);line-height:1.45;margin:0 0 12px}
+.dish-row{display:flex;align-items:center;gap:11px;background:rgba(255,255,255,.045);border:1px solid var(--edge);border-radius:14px;padding:8px 10px;margin-bottom:8px}
+.dish-row img{width:46px;height:46px;border-radius:10px;object-fit:cover;flex:none}
+.dish-row b{display:block;font-size:13.5px;line-height:1.2}
+.dish-row span{display:block;font-size:11.5px;color:var(--muted);margin-top:2px}
+.dish-row .plus{margin-left:auto;width:26px;height:26px;flex:none;border-radius:50%;background:var(--gold);color:#1A1405;display:grid;place-items:center;font-weight:900;font-size:16px;line-height:1}
+.dish-row .plus.added{background:var(--green)}
+.pick-foot{margin-top:auto;background:rgba(232,184,75,.10);border:1px solid rgba(232,184,75,.35);border-radius:13px;padding:9px 12px;display:flex;justify-content:space-between;align-items:center;font-size:12px}
+.pick-foot b{color:var(--gold-2)}
+.plan-list{position:relative;margin-top:2px;padding-left:22px;display:flex;flex-direction:column;gap:13px}
+.plan-list::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:linear-gradient(180deg,var(--green),var(--gold-deep));border-radius:99px;opacity:.8}
+.plan-step{position:relative}
+.plan-step::before{content:"";position:absolute;left:-21px;top:3px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:3px solid var(--gold)}
+.plan-step:first-child::before{border-color:var(--green);background:var(--green)}
+.plan-step time{font-family:var(--font-serif);font-size:15px;color:var(--gold-2);display:block;line-height:1.1}
+.plan-step:first-child time{color:var(--green)}
+.plan-step b{font-size:13.5px;display:block}
+.plan-step span{font-size:11.5px;color:var(--muted);display:block;line-height:1.35}
+.cook-now{display:flex;gap:11px;align-items:center;background:rgba(255,255,255,.045);border:1px solid var(--edge);border-radius:16px;padding:11px;margin-bottom:12px}
+.cook-now img{width:62px;height:62px;border-radius:50%;object-fit:cover;border:2px solid var(--edge-gold);flex:none}
+.cook-now p{margin:0;font-size:12.5px;color:var(--ink-2);line-height:1.45}
+.cook-now p b{color:var(--ink)}
+.cook-big{background:linear-gradient(180deg,var(--card-2),var(--card));border:1px solid var(--edge-gold);border-radius:18px;padding:16px;text-align:center;margin-bottom:12px}
+.cook-big .cb-label{font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.cook-big .cb-step{font-family:var(--font-serif);font-size:25px;line-height:1.12;margin:7px 0 3px}
+.cook-big .cb-temp{font-size:13px;color:var(--muted)}
+.cook-count{font-family:var(--font-serif);font-size:46px;line-height:1;color:var(--ink);text-align:center;font-variant-numeric:tabular-nums}
+.cook-count small{display:block;font-family:var(--font-sans);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:6px}
+.cook-bar{height:7px;border-radius:99px;background:var(--edge);overflow:hidden;margin:14px 4px 0}
+.cook-bar i{display:block;height:100%;width:64%;background:linear-gradient(90deg,var(--gold-deep),var(--gold-2));border-radius:99px}
+.served-img{border-radius:18px;overflow:hidden;border:1px solid var(--edge-gold);margin-bottom:14px;flex:none}
+.served-img img{width:100%;height:196px;object-fit:cover;object-position:50% 18%}
+.served-cta{margin-top:auto;background:var(--gold);color:#1A1405;text-align:center;font-weight:800;font-size:14px;border-radius:99px;padding:11px 14px}
+.tour-dots{display:flex;justify-content:center;gap:6px;padding:9px 0 13px;flex:none}
+.tour-dots i{width:6px;height:6px;border-radius:99px;background:var(--edge);transition:width .5s var(--ease),background .5s}
+.tour-dots i.on{width:20px;background:var(--gold)}
+.phone-home{width:110px;height:4px;border-radius:99px;background:rgba(246,239,221,.35);margin:0 auto 8px;flex:none}
+.showcase-captions{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.cap{display:flex;gap:16px;padding:16px 18px;border-radius:var(--r-md);border:1px solid transparent;transition:border-color .5s,background .5s}
+.cap .cap-n{font-family:var(--font-serif);font-size:15px;width:34px;height:34px;flex:none;border-radius:50%;border:1px solid var(--edge-gold);color:var(--gold);display:grid;place-items:center}
+.cap h3{font-size:20px;margin-bottom:3px}
+.cap p{margin:0;color:var(--muted);font-size:15px;line-height:1.5;max-width:420px}
+.cap.on{background:rgba(255,255,255,.035);border-color:var(--edge)}
+.cap.on .cap-n{background:var(--gold);color:#1A1405;border-color:var(--gold)}
+@media(max-width:860px){
+  .showcase{padding:42px 0 48px}
+  .showcase-grid{grid-template-columns:1fr;gap:26px;max-width:520px}
+  .showcase-captions{gap:2px}
+  .cap{padding:13px 14px}
+  .phone-stage{padding:6px 0}
+}
+@media(prefers-reduced-motion:reduce){
+  .tour-track{transition:none}
+  .tour-dots i{transition:none}
+}
+
+@media(max-width:760px){
+  body{font-size:16px}
+  nav.links{display:none}
+  .hero{padding:38px 0 30px}
+  .triptych{grid-template-columns:repeat(3,1fr);gap:9px;max-width:none;margin-top:26px}
+  .trip-media{aspect-ratio:3/4}
+  .trip-cap{min-height:38px;padding:7px 4px}
+  .trip-cap b{font-size:13px}
+  section{padding:56px 0}
+  .manifesto{padding:60px 0 56px}
+  .steps,.host-grid{grid-template-columns:1fr}
+  .step:nth-child(2){transform:none}
+  .step:nth-child(2):hover{transform:translateY(-6px)}
+  .dish-grid{grid-template-columns:repeat(2,1fr);gap:12px}
+  .pricing{grid-template-columns:1fr}
+  .tl-steps{grid-template-columns:1fr;gap:20px}
+  .tl-line,.tl-fill{display:none}
+  .tl-dot{margin-bottom:8px}
+  .timeline-card{padding:26px 22px 22px;position:static}
+  .privacy-band{padding:28px 24px}
+  .mq-item{width:190px}
+  .stats{margin-top:24px;padding-top:18px}
+  .stat{padding:0 7px;gap:5px}
+  .stat b{font-size:25px}
+  .stat>span{font-size:10px;letter-spacing:.06em}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
+  .hero h1 .w{opacity:1;transform:none;animation:none}
+  .rv{opacity:1;transform:none}
+  .wl-w{opacity:1!important}
+  .tl-step{opacity:1!important}
+  .tl-fill{transform:scaleX(1)!important}
+  .marquee{animation:none;flex-wrap:wrap;width:auto}
+  .host-card{animation:none}
+  .feature{position:static}
+  .timeline-card{position:static}
+  #glow,#progress{display:none}
+}
+</style>
+</head>
+<body>
+<div id="glow" aria-hidden="true"></div>
+<div id="progress" aria-hidden="true"></div>
+
+<button id="soundBtn" class="sound-btn" type="button" aria-pressed="false" aria-label="Play dinner music" title="Dinner music">
+  <svg class="ic-off" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.6V5.4L7.5 9.5H4Z" fill="currentColor"/><path d="M15.5 9.2a4 4 0 0 1 0 5.6M18 6.8a7.4 7.4 0 0 1 0 10.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" opacity=".45"/></svg>
+  <svg class="ic-on" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.6V5.4L7.5 9.5H4Z" fill="currentColor"/><path d="M15.5 9.2a4 4 0 0 1 0 5.6M18 6.8a7.4 7.4 0 0 1 0 10.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+</button>
+<audio id="musicAudio" src="assets/dinner-jazz-loop.mp3" loop preload="none"></audio>
+<audio id="voiceAudio" preload="none"></audio>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="wordmark" href="index.html">Eat at <b>Six</b></a>
+    <nav class="links" aria-label="Site">
+      <a href="#demo">Try the plan</a>
+      <a href="#how">How it works</a>
+      <a href="#features">Features</a>
+      <a href="#hosts">Your hosts</a>
+      <a href="#pricing">Pricing</a>
+      <a href="assets/privacy.html">Privacy</a>
+    </nav>
+    <span class="soon-pill">Coming soon</span>
+  </div>
+</header>
+
+<main>
+  <!-- HERO — the hosts in motion, first thing on the page -->
+  <div class="hero">
+    <div class="orb orb-a" data-plx="0.05" aria-hidden="true"></div>
+    <div class="orb orb-b" data-plx="-0.07" aria-hidden="true"></div>
+    <div class="orb orb-c" data-plx="0.09" aria-hidden="true"></div>
+    <div class="wrap">
+      <p class="hero-clock rv in">We eat at six — everything ready together</p>
+      <h1 aria-label="Dinner, on time."><span class="w" style="--i:0">Dinner,</span> <em><span class="w" style="--i:1">on</span> <span class="w" style="--i:2">time.</span></em></h1>
+      <p class="lede rv" style="--d:.4s">Dinner is ready when <strong>everything</strong> is ready. Set the time you want to eat, pick your dishes, and Eat at Six works backwards from serving time to build your plan: when to prep, when each dish goes on the heat, when it rests, and when it is carved and served.</p>
+
+      <div class="triptych" role="group" aria-label="Your three hosts in motion: Six ringing the dinner bell, Pronto emerging from a cloche, and the Captain lifting a cloche">
+        <figure class="trip-card rv" style="--d:.15s">
+          <div class="trip-media"><video class="auto-video" autoplay muted loop playsinline preload="metadata" poster="assets/hero-six-bell-poster.jpg" aria-label="Six ringing the dinner bell, looping animation"><source src="assets/hero-six-bell.mp4" type="video/mp4" /></video></div>
+          <figcaption class="trip-cap"><b>Six</b></figcaption>
+        </figure>
+        <figure class="trip-card rv" style="--d:.3s">
+          <div class="trip-media"><video class="auto-video" autoplay muted loop playsinline preload="metadata" poster="assets/pronto_emerge.webp" aria-label="Pronto emerging from under a serving cloche, looping animation"><source src="assets/pronto-emerge.mp4" type="video/mp4" /></video></div>
+          <figcaption class="trip-cap"><b>Pronto</b></figcaption>
+        </figure>
+        <figure class="trip-card rv" style="--d:.45s">
+          <div class="trip-media"><video class="auto-video" autoplay muted loop playsinline preload="metadata" poster="assets/captain_lift.webp" aria-label="The Captain lifting a serving cloche, looping animation"><source src="assets/captain-lift.mp4" type="video/mp4" /></video></div>
+          <figcaption class="trip-cap"><b>The Captain</b></figcaption>
+        </figure>
+      </div>
+
+      <div class="hero-cta rv in">
+        <a class="store-note magnetic" href="#pricing"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2.5 14.9 8.6l6.6.7-5 4.4 1.4 6.5L12 16.9 6.1 20.2l1.4-6.5-5-4.4 6.6-.7L12 2.5Z" fill="currentColor"/></svg>Coming soon to the App Store</a>
+      </div>
+
+      <div class="stats rv" style="--d:.3s" role="list" aria-label="Eat at Six in numbers">
+        <div class="stat" role="listitem"><b><span class="count" data-to="289">289</span></b><span>Dishes in the library</span></div>
+        <div class="stat" role="listitem"><b><span class="count" data-to="7">7</span></b><span>Stages per dish, start to served</span></div>
+        <div class="stat" role="listitem"><b><span class="count" data-to="3">3</span></b><span>Hosts to choose from</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- IPHONE SHOWCASE — a quick scrolling tour of the app -->
+  <section id="tour" class="showcase" aria-label="A quick tour of the Eat at Six app">
+    <div class="wrap">
+      <div class="section-head center rv">
+        <p class="eyebrow">Inside the app</p>
+        <h2>The whole evening,<br />in your pocket.</h2>
+        <p>Four moments, one plan — from picking dishes to everything landing at six.</p>
+      </div>
+      <div class="showcase-grid">
+        <div class="phone-stage" id="phoneStage">
+          <div class="phone-glow" aria-hidden="true"></div>
+          <div class="phone" role="img" aria-label="An iPhone showing the Eat at Six app: picking dishes for a 6:00 PM dinner, the backwards plan, cook mode, and dinner served">
+            <div class="phone-island" aria-hidden="true"></div>
+            <div class="phone-screen">
+              <div class="phone-status" aria-hidden="true"><span>5:42</span><span class="p-icons"><img class="p-app" src="assets/six_happy.webp" alt="" /> Eat at Six</span></div>
+              <div class="tour">
+                <div class="tour-track" id="tourTrack">
+                  <!-- 1 · PICK -->
+                  <div class="screen">
+                    <p class="s-eyebrow">Step one · Pick</p>
+                    <h3>Dinner at 6:00</h3>
+                    <p class="s-sub">Serving time is set. Now choose what&rsquo;s cooking.</p>
+                    <div class="dish-row"><img src="assets/turkey_d.webp" alt="" /><div><b>Roast turkey</b><span>Oven · timed by weight</span></div><span class="plus added" aria-hidden="true">✓</span></div>
+                    <div class="dish-row"><img src="assets/salmon_d.webp" alt="" /><div><b>Salmon</b><span>Stovetop · 12 min</span></div><span class="plus added" aria-hidden="true">✓</span></div>
+                    <div class="dish-row"><img src="assets/lasagna_d.webp" alt="" /><div><b>Lasagna</b><span>Oven · 55 min + rest</span></div><span class="plus" aria-hidden="true">+</span></div>
+                    <div class="dish-row"><img src="assets/greenbeans_d.webp" alt="" /><div><b>Green beans</b><span>Stovetop · 10 min</span></div><span class="plus" aria-hidden="true">+</span></div>
+                    <div class="pick-foot"><span><b>2 dishes</b> picked</span><span>Free plan · up to 3</span></div>
+                  </div>
+                  <!-- 2 · THE PLAN -->
+                  <div class="screen">
+                    <p class="s-eyebrow">Step two · The plan</p>
+                    <h3>Built backwards from 6:00</h3>
+                    <p class="s-sub">Every start time is worked out for you — serve first, prep last.</p>
+                    <div class="plan-list">
+                      <div class="plan-step"><time>6:00 PM</time><b>Dinner is served</b><span>Everything hot, together</span></div>
+                      <div class="plan-step"><time>5:50 PM</time><b>Carve the turkey</b><span>Table is set, sides finishing</span></div>
+                      <div class="plan-step"><time>5:30 PM</time><b>Turkey rests</b><span>Salmon and green beans go on</span></div>
+                      <div class="plan-step"><time>4:15 PM</time><b>Turkey goes in</b><span>Oven at 325°</span></div>
+                      <div class="plan-step"><time>3:40 PM</time><b>Prep begins</b><span>Chop, season, ready to go</span></div>
+                    </div>
+                  </div>
+                  <!-- 3 · COOK MODE -->
+                  <div class="screen">
+                    <p class="s-eyebrow">Step three · Cook mode</p>
+                    <h3>One step at a time</h3>
+                    <p class="s-sub">No juggling timers in your head — just the next move.</p>
+                    <div class="cook-big"><span class="cb-label">Happening now</span><p class="cb-step">Turkey goes in</p><p class="cb-temp">Oven · 325° · breast-side up</p></div>
+                    <p class="cook-count">42:18<small>Until the next step — turkey rests</small></p>
+                    <div class="cook-bar" aria-hidden="true"><i></i></div>
+                    <div class="cook-now" style="margin-top:14px;margin-bottom:0"><img src="assets/six_happy.webp" alt="" /><p><b>Six says:</b> &ldquo;In it goes. I&rsquo;ll call you at 5:30 when it rests.&rdquo;</p></div>
+                  </div>
+                  <!-- 4 · SERVED -->
+                  <div class="screen">
+                    <p class="s-eyebrow">Step four · Served</p>
+                    <h3>Dinner is served</h3>
+                    <p class="s-sub">The Captain lifts the cloche — right on the dot.</p>
+                    <div class="served-img"><img src="assets/captain_happy.webp" alt="" /></div>
+                    <p class="s-sub" style="text-align:center;margin-bottom:0">Turkey carved, salmon flaky, beans bright —<br /><b style="color:var(--gold-2)">all ready together, at six.</b></p>
+                    <div class="served-cta">6:00 PM · On time</div>
+                  </div>
+                </div>
+              </div>
+              <div class="tour-dots" id="tourDots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
+              <div class="phone-home" aria-hidden="true"></div>
+            </div>
+          </div>
+        </div>
+        <ol class="showcase-captions" id="tourCaps">
+          <li class="cap on"><span class="cap-n" aria-hidden="true">1</span><div><h3>Pick your dishes</h3><p>Set your serving time, then build the meal from 289 dishes — mains, sides, breads and sweets.</p></div></li>
+          <li class="cap"><span class="cap-n" aria-hidden="true">2</span><div><h3>See the plan</h3><p>The plan is built backwards from six, so every prep, oven and resting step already has its moment.</p></div></li>
+          <li class="cap"><span class="cap-n" aria-hidden="true">3</span><div><h3>Cook with a guide</h3><p>Cook mode shows just the current step and a countdown to the next — your host calls each one.</p></div></li>
+          <li class="cap"><span class="cap-n" aria-hidden="true">4</span><div><h3>All ready together</h3><p>Nothing cold, nothing waiting. Everything lands hot at the table at the same time.</p></div></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRY THE PLAN — live backwards-planning demo -->
+  <section id="demo" class="band-gold" aria-label="Try the plan: build a backwards dinner plan">
+    <div class="wrap">
+      <div class="section-head rv">
+        <p class="eyebrow">Try the plan</p>
+        <h2>Build tonight&rsquo;s plan, right here</h2>
+        <p>The same backwards math as the app, with real research-checked dish times. Pick when dinner is, tap up to three dishes, and watch the evening assemble itself — serve time first.</p>
+      </div>
+      <div class="demo">
+        <div class="demo-controls rv rv-left">
+          <div class="demo-row">
+            <span class="demo-label" id="serveLabel">Dinner is at</span>
+            <div class="chips" role="group" aria-labelledby="serveLabel">
+              <button class="chip" type="button" data-serve="330" aria-pressed="false">5:30 PM</button>
+              <button class="chip on" type="button" data-serve="360" aria-pressed="true">6:00 PM</button>
+              <button class="chip" type="button" data-serve="390" aria-pressed="false">6:30 PM</button>
+              <button class="chip" type="button" data-serve="420" aria-pressed="false">7:00 PM</button>
+            </div>
+          </div>
+          <div class="demo-row">
+            <span class="demo-label">Pick your dishes</span>
+            <span class="demo-count" id="demoCount">3 of 3 picked</span>
+            <button class="demo-reset" id="demoReset" type="button">Start over</button>
+          </div>
+          <div class="demo-grid" id="demoGrid"></div>
+          <noscript><p class="demo-noscript">The dish picker needs JavaScript — but the plan on this page is a real one, built by the same math for a roast chicken dinner at 6:00.</p></noscript>
+          <p class="demo-free" id="demoFree"><b>3 dishes free</b> — the Host Pack plans the whole table.</p>
+        </div>
+        <div class="demo-plan rv rv-right">
+          <h3>Your plan <span id="demoPlanServe">for 6:00 PM</span></h3>
+          <ol class="demo-steps" id="demoSteps">
+            <li class="demo-step"><time>4:00 PM</time><b>Prep the roast chicken</b><span>15 min of prep</span></li>
+            <li class="demo-step"><time>4:15 PM</time><b>Roast chicken goes in the oven</b><span>Oven at 350&deg; &middot; 1 hr 35 min</span></li>
+            <li class="demo-step"><time>5:00 PM</time><b>Prep the stuffing</b><span>15 min of prep</span></li>
+            <li class="demo-step"><time>5:15 PM</time><b>Stuffing goes in the oven</b><span>Oven at 350&deg; &middot; 45 min</span></li>
+            <li class="demo-step"><time>5:47 PM</time><b>Prep the green beans</b><span>5 min of prep</span></li>
+            <li class="demo-step"><time>5:50 PM</time><b>Roast chicken rests</b><span>Off the heat &middot; 10 min</span></li>
+            <li class="demo-step"><time>5:52 PM</time><b>Green beans go on the stove</b><span>Stovetop &middot; 8 min</span></li>
+            <li class="demo-step serve"><time>6:00 PM</time><b>Dinner is served</b><span>Everything ready together, right on time.</span></li>
+          </ol>
+          <p class="demo-empty" id="demoEmpty" hidden>Pick up to three dishes and the plan builds itself here — backwards from dinner.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DISH MARQUEE (drifts with page scroll) -->
+  <div class="marquee-band" aria-label="Dishes from the library, scrolling">
+    <div class="mq-shift" id="mqShift">
+      <div class="marquee" id="marquee">
+        <div class="mq-item"><img src="assets/turkey_d.webp" alt="Roast turkey" loading="lazy" /><span>Roast turkey</span></div>
+        <div class="mq-item"><img src="assets/chicken_d.webp" alt="Roast chicken with lemon and thyme" loading="lazy" /><span>Roast chicken</span></div>
+        <div class="mq-item"><img src="assets/salmon_d.webp" alt="Salmon" loading="lazy" /><span>Salmon</span></div>
+        <div class="mq-item"><img src="assets/lasagna_d.webp" alt="Lasagna" loading="lazy" /><span>Lasagna</span></div>
+        <div class="mq-item"><img src="assets/stuffing_d.webp" alt="Stuffing" loading="lazy" /><span>Stuffing</span></div>
+        <div class="mq-item"><img src="assets/greenbeans_d.webp" alt="Green beans" loading="lazy" /><span>Green beans</span></div>
+        <div class="mq-item"><img src="assets/rolls_d.webp" alt="Dinner rolls" loading="lazy" /><span>Dinner rolls</span></div>
+        <div class="mq-item"><img src="assets/carrots_d.webp" alt="Glazed carrots" loading="lazy" /><span>Glazed carrots</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MANIFESTO — words light up as you scroll -->
+  <div class="manifesto">
+    <div class="wrap">
+      <p id="wordlight">Dinner is ready when everything is ready. Not the chicken. Not the sides. Everything — hot, together, at six.</p>
+    </div>
+  </div>
+
+  <!-- BACKWARDS TIMELINE — sticks while the plan assembles on scroll -->
+  <section id="plan" style="border-top:0;padding-top:20px">
+    <div class="wrap">
+      <div class="section-head rv">
+        <p class="eyebrow">The backwards plan</p>
+        <h2>It starts at six<br />and works backwards.</h2>
+        <p>Most apps count forward and hope. Eat at Six anchors on serving time and unwinds the evening in reverse.</p>
+      </div>
+      <div class="tl-pin" id="tlPin">
+        <div class="timeline-card" id="timelineCard">
+          <div class="tl-head"><h3>One evening, planned backwards</h3><span class="tl-serve">On the clock: <b id="tlClock">6:00 PM</b></span></div>
+          <p class="tl-note">A roast chicken dinner with sides — every start time below is derived from that single 6:00.</p>
+          <div class="tl-track">
+            <div class="tl-line"></div><div class="tl-fill" id="tlFill"></div>
+            <div class="tl-steps">
+              <div class="tl-step"><div class="tl-dot"></div><time>3:40 PM</time><b>Prep</b><span>Everything chopped, seasoned and ready to go.</span></div>
+              <div class="tl-step"><div class="tl-dot"></div><time>4:15 PM</time><b>Oven</b><span>Each dish goes on the heat at its own moment.</span></div>
+              <div class="tl-step"><div class="tl-dot"></div><time>5:30 PM</time><b>Rest</b><span>Roasts rest while sides finish — nothing waits cold.</span></div>
+              <div class="tl-step"><div class="tl-dot"></div><time>5:50 PM</time><b>Carve</b><span>The last steps land just before the table is set.</span></div>
+              <div class="tl-step serve"><div class="tl-dot"></div><time>6:00 PM</time><b>Serve</b><span>Everything hot, together, at six.</span></div>
+            </div>
+          </div>
+          <p class="tl-foot">Oven clashes are flagged as warnings with the plan shown — never silently moved.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section id="how" class="band-gold">
+    <div class="wrap">
+      <div class="section-head rv"><hr class="rule" /><h2>How it works</h2><p>Every recipe tells you how long a dish takes. None of them tells you when to start it so it finishes alongside everything else. Eat at Six does that clock math for you.</p></div>
+      <div class="steps">
+        <div class="step rv" style="--d:0s"><span class="big" aria-hidden="true">1</span><h3>Set your serving time</h3><p>Six o&rsquo;clock, seven-thirty, whenever the table sits down. The whole plan is built backwards from that moment.</p></div>
+        <div class="step rv" style="--d:.14s"><span class="big" aria-hidden="true">2</span><h3>Pick your dishes</h3><p>Choose from the library — mains, sides, breads, sweets, breakfast and starters.</p></div>
+        <div class="step rv" style="--d:.28s"><span class="big" aria-hidden="true">3</span><h3>Follow the plan</h3><p>Cook mode walks you through the day step by step with a countdown, so every dish lands hot at the same time.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DISHES -->
+  <section id="dishes" aria-label="A taste of the dish library">
+    <div class="wrap">
+      <div class="section-head rv"><p class="eyebrow">The dish library</p><h2>Times you can trust</h2><p>Every time in the library was cross-checked against trusted cooking sources — 46 dishes verified so far, roasts timed by weight, and a safe internal temperature wherever one applies. Published times are ranges, so the thermometer always has the last word.</p></div>
+      <div class="dish-grid">
+        <div class="dish tilt rv" style="--d:0s"><img src="assets/turkey_d.webp" alt="Roast turkey" width="512" height="285" loading="lazy" /><div class="d-meta"><b>Roast turkey</b></div></div>
+        <div class="dish tilt rv" style="--d:.06s"><img src="assets/chicken_d.webp" alt="Roast chicken with lemon and thyme" width="512" height="285" loading="lazy" /><div class="d-meta"><b>Roast chicken</b></div></div>
+        <div class="dish tilt rv" style="--d:.12s"><img src="assets/salmon_d.webp" alt="Salmon" width="512" height="285" loading="lazy" /><div class="d-meta"><b>Salmon</b></div></div>
+        <div class="dish tilt rv" style="--d:.18s"><img src="assets/lasagna_d.webp" alt="Lasagna" width="512" height="285" loading="lazy" /><div class="d-meta"><b>Lasagna</b></div></div>
+        <div class="dish tilt rv" style="--d:0s"><img src="assets/stuffing_d.webp" alt="Stuffing" width="512" height="285" loading="lazy" /><div class="d-meta"><b>Stuffing</b></div></div>
+        <div class="dish tilt rv" style="--d:.06s"><img src="assets/greenbeans_d.webp" alt="Green beans" width="512" height="285" loading="lazy" /><div class="d-meta"><b>Green beans</b></div></div>
+        <div class="dish tilt rv" style="--d:.12s"><img src="assets/rolls_d.webp" alt="Dinner rolls" width="512" height="285" loading="lazy" /><div class="d-meta"><b>Dinner rolls</b></div></div>
+        <div class="dish tilt rv" style="--d:.18s"><img src="assets/carrots_d.webp" alt="Glazed carrots" width="512" height="285" loading="lazy" /><div class="d-meta"><b>Glazed carrots</b></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES — cards stack as you scroll -->
+  <section id="features" class="band-gold">
+    <div class="wrap">
+      <div class="section-head rv"><hr class="rule" /><h2>Everything around the meal, handled</h2><p>The oven is only part of an evening. The rest is planned too.</p></div>
+      <div class="features">
+        <div class="feature rv" style="--d:0s;--si:0"><span class="tag">Plan</span><h3>A timeline, not a guess</h3><p>Serving-time entry, a step-by-step plan timeline, and cook mode with a countdown — plus per-meal time edits when the evening shifts.</p></div>
+        <div class="feature rv" style="--d:0s;--si:1"><span class="tag">Kitchen</span><h3>My Kitchen, your setup</h3><p>Tell it about convection, preheat times and burners — and whether you have one oven or two. Set up once; every plan is built around your kitchen.</p></div>
+        <div class="feature rv" style="--d:0s;--si:2"><span class="tag">Courses</span><h3>Starters &amp; dessert, timed too</h3><p>Starters are timed to when guests arrive; dessert gets its own moment after.</p></div>
+        <div class="feature rv" style="--d:0s;--si:3"><span class="tag">Before the day</span><h3>Jobs before the day</h3><p>Thaw, shop and set the table: the plan includes the jobs that happen before cooking starts.</p></div>
+        <div class="feature rv" style="--d:0s;--si:4"><span class="tag">Table</span><h3>Table tasks &amp; calendar</h3><p>Table tasks keep the little jobs visible, and the plan exports to your calendar (.ics).</p></div>
+        <div class="feature rv" style="--d:0s;--si:5"><span class="tag">Yours</span><h3>Your dishes, your alarms</h3><p>Add dishes of your own, and let alarms ring through silent mode for the two moments that matter: out of the oven, and dinner served.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOSTS -->
+  <section id="hosts">
+    <div class="wrap">
+      <div class="section-head center rv"><p class="eyebrow">Your hosts</p><h2>Meet your hosts</h2><p>Three temperaments, one job — dinner on the table at six. Each has its own recorded voice; pick yours in the app and switch whenever you like.</p></div>
+      <div class="host-grid">
+        <article class="host-card tilt rv" style="--d:0s;--fd:0s">
+          <div class="frame"><img src="assets/six_happy.webp" alt="Six the octopus, smiling" width="768" height="768" /></div>
+          <div class="body"><h3>Six</h3><p class="role">Keeper of the clock</p><p>Six arms, one brass bell, zero late dishes — when Six rings, it is time to sit down.</p><div class="voice-row"><button class="voice-btn" type="button" data-voice="assets/six_greeting.mp3" aria-pressed="false" aria-label="Play Six's recorded greeting"><svg class="vb-play" width="11" height="11" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1.2v9.6c0 .8.9 1.3 1.6.9l7.4-4.8c.6-.4.6-1.4 0-1.8L3.6.3C2.9-.1 2 .4 2 1.2Z" fill="currentColor"/></svg><span class="vb-bars" aria-hidden="true"><i></i><i></i><i></i></span><span class="vb-label">Hear Six&rsquo;s greeting</span></button></div></div>
+        </article>
+        <article class="host-card tilt rv" style="--d:.14s;--fd:1.2s">
+          <div class="frame"><img src="assets/pronto_happy.webp" alt="Pronto the tortoise, smiling" width="768" height="407" /></div>
+          <div class="body"><h3>Pronto</h3><p class="role">Master of the long game</p><p>Never in a hurry, never late — proof the slowest cook in the kitchen can run the tightest schedule.</p><div class="voice-row"><button class="voice-btn" type="button" data-voice="assets/pronto_greeting.mp3" aria-pressed="false" aria-label="Play Pronto's recorded greeting"><svg class="vb-play" width="11" height="11" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1.2v9.6c0 .8.9 1.3 1.6.9l7.4-4.8c.6-.4.6-1.4 0-1.8L3.6.3C2.9-.1 2 .4 2 1.2Z" fill="currentColor"/></svg><span class="vb-bars" aria-hidden="true"><i></i><i></i><i></i></span><span class="vb-label">Hear Pronto&rsquo;s greeting</span></button></div></div>
+        </article>
+        <article class="host-card tilt rv" style="--d:.28s;--fd:2.3s">
+          <div class="frame"><img class="pos-captain" src="assets/captain_happy.webp" alt="The Captain the penguin, smiling" width="384" height="768" /></div>
+          <div class="body"><h3>The Captain</h3><p class="role">Host of the reveal</p><p>All bow tie and ceremony, the Captain treats serving time like opening night — and never lifts the lid a minute early.</p><div class="voice-row"><button class="voice-btn" type="button" data-voice="assets/captain_greeting.mp3" aria-pressed="false" aria-label="Play the Captain's recorded greeting"><svg class="vb-play" width="11" height="11" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1.2v9.6c0 .8.9 1.3 1.6.9l7.4-4.8c.6-.4.6-1.4 0-1.8L3.6.3C2.9-.1 2 .4 2 1.2Z" fill="currentColor"/></svg><span class="vb-bars" aria-hidden="true"><i></i><i></i><i></i></span><span class="vb-label">Hear his greeting</span></button><button class="voice-btn" type="button" data-voice="assets/captain_dinner_served.mp3" aria-pressed="false" aria-label="Play the Captain's dinner-is-served call"><svg class="vb-play" width="11" height="11" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1.2v9.6c0 .8.9 1.3 1.6.9l7.4-4.8c.6-.4.6-1.4 0-1.8L3.6.3C2.9-.1 2 .4 2 1.2Z" fill="currentColor"/></svg><span class="vb-bars" aria-hidden="true"><i></i><i></i><i></i></span><span class="vb-label">The dinner call</span></button></div></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section id="pricing" class="band-cream">
+    <div class="wrap">
+      <div class="section-head center rv"><p class="eyebrow">Simple pricing</p><h2>Free, with one optional unlock</h2><p>Start free. Unlock the big nights once, and it&rsquo;s yours for good.</p></div>
+      <div class="pricing">
+        <div class="tier rv rv-left"><h3>Free</h3><p class="price">$0</p><p class="per">Free forever</p><ul><li>Plan a meal of up to 3 dishes</li><li>Full backwards-from-serving-time plan</li><li>Cook mode with countdown</li></ul></div>
+        <div class="tier host-tier rv rv-right"><span class="flag">One-time purchase</span><h3>Host Pack</h3><p class="price">$7.99 <small>once</small></p><p class="per">No subscription — nothing to renew, nothing that expires</p><ul><li>Unlimited dishes per meal</li><li>Holiday meals, dinner parties, Thanksgiving</li><li>Restorable through your Apple Account</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRIVACY -->
+  <section id="privacy">
+    <div class="wrap">
+      <div class="privacy-band rv rv-scale">
+        <div class="copy"><h2>Your dinner stays yours</h2><p>Eat at Six collects no data, no tracking, no analytics, no accounts. Your serving time, your dishes and your host are stored only on your iPhone — and deleting the app deletes them.</p></div>
+        <a class="btn magnetic" href="assets/privacy.html">Read the Privacy Policy</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div><div class="brand">Eat at <b>Six</b></div><p>A dinner-timing app for iPhone. Coming soon to the App Store.</p></div>
+    <nav aria-label="Footer"><span class="nav-label">Explore</span><a href="#how">How it works</a><a href="#features">Features</a><a href="#hosts">Your hosts</a><a href="#pricing">Pricing</a><a href="assets/privacy.html">Privacy Policy</a></nav>
+    <nav aria-label="Contact"><span class="nav-label">Contact</span><a href="mailto:support@eatatsix.com">support@eatatsix.com</a></nav>
+    <p class="legal">© 2026 Eat at Six. Questions? Write to <a href="mailto:support@eatatsix.com">support@eatatsix.com</a>.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var finePointer = window.matchMedia('(hover:hover) and (pointer:fine)').matches;
+  var scrub = document.documentElement.classList.contains('scrub-on') && !reduce.matches;
+  function clamp(v,a,b){ return Math.max(a,Math.min(b,v)); }
+
+  /* videos: reduced motion -> no autoplay, show controls; otherwise play only on screen */
+  var videos = document.querySelectorAll('.auto-video');
+  if(reduce.matches){
+    document.documentElement.classList.add('no-motion');
+    document.documentElement.classList.remove('js-reveal');
+    document.documentElement.classList.remove('scrub-on');
+    scrub = false;
+    videos.forEach(function(v){ v.removeAttribute('autoplay'); v.pause(); v.setAttribute('controls',''); });
+  } else if('IntersectionObserver' in window){
+    var vio = new IntersectionObserver(function(es){ es.forEach(function(e){ var v=e.target; if(e.isIntersecting){ var p=v.play(); if(p&&p.catch)p.catch(function(){}); } else { v.pause(); } }); },{threshold:.12});
+    videos.forEach(function(v){ vio.observe(v); });
+  }
+  /* marquee: duplicate for seamless loop */
+  var mq=document.getElementById('marquee');
+  if(mq && !reduce.matches){ mq.innerHTML += mq.innerHTML; }
+
+  /* reveals — content is visible by default in CSS; the hidden pre-reveal
+     state exists only under html.js-reveal (armed by the head script).
+     revealAll() is the hard fallback and always wins. */
+  var rvEls=document.querySelectorAll('.rv');
+  function revealAll(){
+    document.documentElement.classList.add('reveal-all');
+    rvEls.forEach(function(el){ el.classList.add('in'); });
+    /* counters always settle on their real values */
+    document.querySelectorAll('.count').forEach(function(c){ c.textContent=c.getAttribute('data-to'); });
+  }
+  var revealArmed=document.documentElement.classList.contains('js-reveal') && 'IntersectionObserver' in window && !reduce.matches;
+  if(revealArmed){
+    var rio=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); rio.unobserve(e.target); } }); },{threshold:.14,rootMargin:'0px 0px -6% 0px'});
+    rvEls.forEach(function(el){ if(!el.classList.contains('in')) rio.observe(el); });
+  } else { revealAll(); }
+  if(document.readyState==='complete'){ setTimeout(revealAll,1500); }
+  else { window.addEventListener('load',function(){ setTimeout(revealAll,1500); }); }
+  setTimeout(revealAll,5000);
+
+  /* counters */
+  var counters=document.querySelectorAll('.count');
+  function runCount(el){
+    var to=parseInt(el.getAttribute('data-to'),10)||0;
+    if(reduce.matches){ el.textContent=to; return; }
+    var t0=null,dur=1400;
+    function tick(ts){ if(!t0)t0=ts; var p=Math.min((ts-t0)/dur,1); var e=1-Math.pow(1-p,3); el.textContent=Math.round(to*e); if(p<1) requestAnimationFrame(tick); }
+    requestAnimationFrame(tick);
+  }
+  if('IntersectionObserver' in window && !reduce.matches){
+    var cio=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ runCount(e.target); cio.unobserve(e.target); } }); },{threshold:.3});
+    counters.forEach(function(c){ cio.observe(c); });
+  } else counters.forEach(runCount);
+
+  /* ---- scroll-scrubbed effects (transform/opacity only) ----
+     1. gold progress hairline   2. hero parallax orbs
+     3. manifesto word light-up  4. timeline assemble + clock tick
+     5. marquee scroll drift                                        */
+  var prog=document.getElementById('progress');
+  var mqShift=document.getElementById('mqShift');
+  var orbs=document.querySelectorAll('[data-plx]');
+  var wl=document.getElementById('wordlight'), wlWords=[];
+  if(scrub && wl){
+    var goldStart=-1;
+    wl.innerHTML=wl.textContent.trim().split(/\s+/).map(function(w,i){
+      if(w==='hot,'){ goldStart=i; }
+      var cls='wl-w'+((goldStart>=0 && i>=goldStart)?' gold':'');
+      return '<span class="'+cls+'">'+w+'</span>';
+    }).join(' ');
+    wlWords=wl.querySelectorAll('.wl-w');
+  }
+  var tlPin=document.getElementById('tlPin'), tlFill=document.getElementById('tlFill'),
+      tlClock=document.getElementById('tlClock'),
+      tlSteps=document.querySelectorAll('.tl-step');
+  function fmtClock(mins){
+    var h=Math.floor(mins/60), m=Math.round(mins%60);
+    if(m===60){ h+=1; m=0; }
+    var hr=h%12; if(hr===0) hr=12;
+    return hr+':'+(m<10?'0':'')+m+' PM';
+  }
+  var ticking=false;
+  function onScroll(){
+    var h=document.documentElement, vh=window.innerHeight;
+    var max=h.scrollHeight-h.clientHeight;
+    var pageP = max>0 ? h.scrollTop/max : 0;
+    if(prog) prog.style.transform='scaleX('+pageP+')';
+    if(scrub){
+      /* parallax orbs: move against scroll by their rate */
+      orbs.forEach(function(o){
+        var r=o.parentElement.getBoundingClientRect();
+        var d=(r.top + r.height/2 - vh/2) * parseFloat(o.getAttribute('data-plx'));
+        o.style.transform='translate3d(0,'+d.toFixed(1)+'px,0)';
+      });
+      /* marquee drift: the band slides a little with page progress */
+      if(mqShift) mqShift.style.transform='translate3d('+(-pageP*140).toFixed(1)+'px,0,0)';
+      /* word light-up */
+      if(wl && wlWords.length){
+        var wr=wl.getBoundingClientRect();
+        var wp=clamp((vh*0.88 - wr.top)/(wr.height + vh*0.38),0,1);
+        var n=wlWords.length;
+        wlWords.forEach(function(w,i){ w.style.opacity=clamp(wp*n*1.18 - i, .45, 1); });
+      }
+      /* timeline: fill draws serve-first, steps light backwards, clock ticks back */
+      if(tlPin && tlFill){
+        var tr=tlPin.getBoundingClientRect();
+        var tp=clamp((vh*0.92 - tr.top)/(vh*0.72 + tr.height*0.35),0,1);
+        tlFill.style.transform='scaleX('+tp+')';
+        tlSteps.forEach(function(s,i){
+          /* serve (last) lights first, prep (first) last */
+          var need=(tlSteps.length-1-i)/tlSteps.length;
+          s.classList.toggle('is-lit', tp>=need+0.02);
+        });
+        if(tlClock) tlClock.textContent=fmtClock(1080 - tp*140); /* 6:00 PM back to 3:40 PM */
+      }
+    }
+    ticking=false;
+  }
+  if(!reduce.matches){
+    window.addEventListener('scroll',function(){ if(!ticking){ ticking=true; requestAnimationFrame(onScroll); } },{passive:true});
+    window.addEventListener('resize',function(){ if(!ticking){ ticking=true; requestAnimationFrame(onScroll); } },{passive:true});
+    onScroll();
+  } else {
+    if(tlClock) tlClock.textContent='6:00 PM';
+    tlSteps.forEach(function(s){ s.classList.add('is-lit'); });
+  }
+
+  if(!finePointer || reduce.matches) return;
+  /* cursor glow follower (lerped) */
+  var glow=document.getElementById('glow'), gx=-999,gy=-999,tx=-999,ty=-999;
+  document.addEventListener('mousemove',function(e){ tx=e.clientX; ty=e.clientY; },{passive:true});
+  (function loop(){ gx+=(tx-gx)*.08; gy+=(ty-gy)*.08; if(glow) glow.style.transform='translate('+gx+'px,'+gy+'px)'; requestAnimationFrame(loop); })();
+  /* magnetic buttons */
+  document.querySelectorAll('.magnetic').forEach(function(btn){
+    btn.addEventListener('mousemove',function(e){ var r=btn.getBoundingClientRect(); var x=e.clientX-r.left-r.width/2, y=e.clientY-r.top-r.height/2; btn.style.transform='translate('+(x*.18)+'px,'+(y*.28)+'px)'; });
+    btn.addEventListener('mouseleave',function(){ btn.style.transform=''; });
+  });
+  /* tilt cards */
+  document.querySelectorAll('.tilt').forEach(function(card){
+    card.addEventListener('mousemove',function(e){ var r=card.getBoundingClientRect(); var px=(e.clientX-r.left)/r.width-.5, py=(e.clientY-r.top)/r.height-.5; card.style.transform='perspective(900px) rotateY('+(px*7)+'deg) rotateX('+(-py*7)+'deg) translateY(-4px)'; });
+    card.addEventListener('mouseleave',function(){ card.style.transform=''; card.style.transition='transform .6s cubic-bezier(.22,1,.36,1)'; setTimeout(function(){ card.style.transition=''; },600); });
+  });
+})();
+</script>
+<script>
+(function(){
+  var track=document.getElementById('tourTrack');
+  var stage=document.getElementById('phoneStage');
+  if(!track||!stage) return;
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce) return; /* static first screen + full captions list */
+  var caps=document.querySelectorAll('#tourCaps .cap');
+  var dots=document.querySelectorAll('#tourDots i');
+  var idx=0, timer=null, total=4;
+  function go(n){
+    idx=((n%total)+total)%total;
+    track.style.transform='translateY('+(-idx*100)+'%)';
+    caps.forEach(function(c,i){ c.classList.toggle('on', i===idx); });
+    dots.forEach(function(d,i){ d.classList.toggle('on', i===idx); });
+  }
+  function start(){
+    if(timer) return;
+    timer=setInterval(function(){ go(idx+1); }, 3600);
+  }
+  function stop(){
+    if(timer){ clearInterval(timer); timer=null; }
+  }
+  caps.forEach(function(c,i){
+    c.addEventListener('click', function(){ go(i); stop(); start(); });
+    c.style.cursor='pointer';
+  });
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting) start(); else stop(); });
+    },{threshold:.25});
+    io.observe(stage);
+  } else { start(); }
+  document.addEventListener('visibilitychange', function(){
+    if(document.hidden) stop();
+    else if(stage.getBoundingClientRect().bottom>0 && stage.getBoundingClientRect().top<window.innerHeight) start();
+  });
+})();
+</script>
+<script>
+/* ============ SOUND — music toggle + host voices (all user-gesture only) ============ */
+(function(){
+  var music=document.getElementById('musicAudio');
+  var voice=document.getElementById('voiceAudio');
+  var soundBtn=document.getElementById('soundBtn');
+  if(!music||!voice||!soundBtn) return;
+  var MUSIC_VOL=0.55, fadeId=null, musicOn=false;
+  var reduceMotion=false;
+  try{ reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){}
+  /* --- voice-following glow (enhancement only; never a dependency) --- */
+  var audioCtx=null, analyser=null, mediaSource=null, analyserData=null, glowCard=null, glowRaf=null, glowLevel=0, glowFading=false, audioRouted=false;
+  function ensureAnalyser(){
+    if(reduceMotion) return false;
+    if(audioRouted) { if(audioCtx && audioCtx.state==='suspended'){ try{ audioCtx.resume(); }catch(e){} } return !!analyser; }
+    try{
+      var AC=window.AudioContext||window.webkitAudioContext;
+      if(!AC || !voice) return false;
+      if(!audioCtx) audioCtx=new AC();
+      if(audioCtx.state==='suspended'){ try{ audioCtx.resume(); }catch(e){} }
+      if(!mediaSource){
+        mediaSource=audioCtx.createMediaElementSource(voice);
+        analyser=audioCtx.createAnalyser();
+        analyser.fftSize=512;
+        analyser.smoothingTimeConstant=0.55;
+        try{ analyserData=new Uint8Array(analyser.fftSize); }catch(e){ analyserData=null; }
+        mediaSource.connect(analyser);
+        analyser.connect(audioCtx.destination);
+      }
+      audioRouted=true;
+      return !!analyser;
+    }catch(e){
+      /* Web Audio unavailable / already routed elsewhere: fall back to plain playback */
+      analyser=null; audioRouted=false;
+      return false;
+    }
+  }
+  function setGlowValue(v){
+    if(glowCard) glowCard.style.setProperty('--voice-glow', v.toFixed(3));
+  }
+  function stopGlowLoop(){
+    if(glowRaf){ cancelAnimationFrame(glowRaf); glowRaf=null; }
+  }
+  function clearGlow(immediate){
+    stopGlowLoop();
+    if(!glowCard) return;
+    var card=glowCard;
+    if(immediate || reduceMotion){
+      card.classList.remove('is-speaking');
+      card.style.setProperty('--voice-glow','0');
+      if(glowCard===card) glowCard=null;
+      glowLevel=0; glowFading=false;
+      return;
+    }
+    /* gentle fade-out */
+    glowFading=true;
+    var fadeStep=function(){
+      glowLevel=glowLevel*0.82;
+      if(glowLevel<0.02){
+        card.classList.remove('is-speaking');
+        card.style.setProperty('--voice-glow','0');
+        if(glowCard===card) glowCard=null;
+        glowLevel=0; glowFading=false; glowRaf=null;
+        return;
+      }
+      card.style.setProperty('--voice-glow', glowLevel.toFixed(3));
+      glowRaf=requestAnimationFrame(fadeStep);
+    };
+    glowRaf=requestAnimationFrame(fadeStep);
+  }
+  function glowTick(){
+    if(!glowCard || glowFading) return;
+    if(voice.paused || voice.ended){ clearGlow(false); return; }
+    var level=0;
+    if(analyser && analyserData){
+      try{
+        analyser.getByteTimeDomainData(analyserData);
+        var sum=0;
+        for(var i=0;i<analyserData.length;i++){ var d=(analyserData[i]-128)/128; sum+=d*d; }
+        var rms=Math.sqrt(sum/analyserData.length);
+        level=Math.min(1, rms*3.2);
+      }catch(e){ level=0; }
+    }
+    /* fast attack, gentle decay — breathes with speech, doesn't flicker */
+    if(level>glowLevel){ glowLevel=glowLevel+(level-glowLevel)*0.72; }
+    else { glowLevel=glowLevel+(level-glowLevel)*0.14; }
+    if(glowLevel<0.01 && level===0) glowLevel=0;
+    setGlowValue(glowLevel);
+    glowRaf=requestAnimationFrame(glowTick);
+  }
+  function startGlowForButton(btn){
+    if(reduceMotion) return;
+    /* find this host's card/frame — portrait itself is never touched */
+    var card=null;
+    try{ card=btn.closest ? btn.closest('.host-card') : null; }catch(e){}
+    if(!card) return;
+    /* clear any previous host */
+    if(glowCard && glowCard!==card){ var prev=glowCard; prev.classList.remove('is-speaking'); prev.style.setProperty('--voice-glow','0'); }
+    stopGlowLoop();
+    glowFading=false;
+    glowCard=card;
+    glowLevel=0;
+    card.classList.add('is-speaking');
+    setGlowValue(0);
+    var ok=ensureAnalyser();
+    /* Even if analyser fails, we keep a very subtle static glow? No — spec says glow follows audio;
+       if Web Audio unavailable, no glow loop and class removed so playback is exactly as before. */
+    if(!ok){
+      card.classList.remove('is-speaking');
+      glowCard=null;
+      return;
+    }
+    stopGlowLoop();
+    glowRaf=requestAnimationFrame(glowTick);
+  }
+
+  function ramp(to,dur,done){
+    if(fadeId) cancelAnimationFrame(fadeId);
+    var from=music.volume, t0=null;
+    function step(ts){
+      if(!t0) t0=ts;
+      var p=Math.min((ts-t0)/dur,1);
+      music.volume=from+(to-from)*p;
+      if(p<1){ fadeId=requestAnimationFrame(step); }
+      else { fadeId=null; if(done) done(); }
+    }
+    fadeId=requestAnimationFrame(step);
+  }
+  function clearVoiceBtns(){
+    document.querySelectorAll('.voice-btn.playing').forEach(function(b){
+      b.classList.remove('playing');
+      b.setAttribute('aria-pressed','false');
+      var l=b.querySelector('.vb-label');
+      if(l && b.getAttribute('data-label')) l.textContent=b.getAttribute('data-label');
+    });
+    if(glowCard && !glowFading) clearGlow(false);
+  }
+  function stopVoice(){
+    if(!voice.paused) voice.pause();
+    try{ voice.currentTime=0; }catch(e){}
+    clearVoiceBtns();
+  }
+  function musicOff(instant){
+    if(!musicOn) return;
+    musicOn=false;
+    soundBtn.classList.remove('on');
+    soundBtn.setAttribute('aria-pressed','false');
+    soundBtn.setAttribute('aria-label','Play dinner music');
+    if(instant){
+      if(fadeId) cancelAnimationFrame(fadeId);
+      music.pause();
+    } else {
+      ramp(0,600,function(){ music.pause(); });
+    }
+  }
+  function musicOnFn(){
+    stopVoice();
+    musicOn=true;
+    soundBtn.classList.add('on');
+    soundBtn.setAttribute('aria-pressed','true');
+    soundBtn.setAttribute('aria-label','Stop dinner music');
+    music.volume=0;
+    var p=music.play();
+    if(p && p.catch) p.catch(function(){ musicOff(true); });
+    ramp(MUSIC_VOL,1200);
+  }
+  soundBtn.addEventListener('click',function(){ if(musicOn) musicOff(false); else musicOnFn(); });
+  music.addEventListener('error',function(){ musicOff(true); });
+
+  var voiceBtns=document.querySelectorAll('.voice-btn');
+  voiceBtns.forEach(function(b){
+    var l=b.querySelector('.vb-label');
+    if(l) b.setAttribute('data-label',l.textContent);
+  });
+  voiceBtns.forEach(function(b){
+    b.addEventListener('click',function(){
+      var wasPlaying=b.classList.contains('playing') && !voice.paused;
+      musicOff(true); /* a voice stops the music; nothing resumes on its own */
+      if(wasPlaying){ stopVoice(); return; }
+      stopVoice();
+      /* switching hosts: kill any fading glow from the previous host immediately */
+      if(glowCard){ stopGlowLoop(); glowFading=false; document.querySelectorAll('.host-card.is-speaking').forEach(function(c){ if(c!==b.closest('.host-card')){ c.classList.remove('is-speaking'); c.style.setProperty('--voice-glow','0'); } }); }
+      voice.src=b.getAttribute('data-voice');
+      b.classList.add('playing');
+      b.setAttribute('aria-pressed','true');
+      var l=b.querySelector('.vb-label');
+      if(l) l.textContent='Playing…';
+      startGlowForButton(b);
+      var p=voice.play();
+      if(p && p.catch) p.catch(function(){ clearVoiceBtns(); });
+    });
+  });
+  voice.addEventListener('ended',clearVoiceBtns);
+})();
+</script>
+<script>
+/* ============ TRY THE PLAN — backwards scheduler (real dish times) ============ */
+(function(){
+  var grid=document.getElementById('demoGrid');
+  var stepsEl=document.getElementById('demoSteps');
+  if(!grid||!stepsEl) return;
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* Real, research-verified times from the app's dish library (site-demo-dishes.json). */
+  var DISHES=[
+    {id:'turkey',name:'Roast turkey',group:'Mains',method:'oven',temp:325,prep:30,cook:225,rest:30},
+    {id:'chicken',name:'Roast chicken',group:'Mains',method:'oven',temp:350,prep:15,cook:95,rest:10},
+    {id:'salmon',name:'Salmon',group:'Mains',method:'oven',temp:400,prep:5,cook:14,rest:3},
+    {id:'lasagna',name:'Lasagna',group:'Mains',method:'oven',temp:375,prep:30,cook:50,rest:15},
+    {id:'steak',name:'Steak',group:'Mains',method:'stove',temp:0,prep:5,cook:10,rest:5},
+    {id:'meatloaf',name:'Meatloaf',group:'Mains',method:'oven',temp:350,prep:15,cook:75,rest:10},
+    {id:'porkchops',name:'Pork chops',group:'Mains',method:'stove',temp:0,prep:5,cook:14,rest:5},
+    {id:'chickenbreast',name:'Chicken breast',group:'Mains',method:'oven',temp:350,prep:8,cook:25,rest:5},
+    {id:'spaghetti',name:'Spaghetti and meatballs',group:'Mains',method:'stove',temp:0,prep:15,cook:25,rest:0},
+    {id:'ziti',name:'Baked ziti',group:'Mains',method:'oven',temp:375,prep:20,cook:30,rest:10},
+    {id:'mash',name:'Mashed potatoes',group:'Sides',method:'stove',temp:0,prep:12,cook:25,rest:0},
+    {id:'greenbeans',name:'Green beans',group:'Sides',method:'stove',temp:0,prep:5,cook:8,rest:0},
+    {id:'stuffing',name:'Stuffing',group:'Sides',method:'oven',temp:350,prep:15,cook:45,rest:0},
+    {id:'mac',name:'Mac and cheese',group:'Sides',method:'oven',temp:350,prep:15,cook:25,rest:5},
+    {id:'roastpotatoes',name:'Roast potatoes',group:'Sides',method:'oven',temp:425,prep:10,cook:40,rest:0},
+    {id:'carrots',name:'Glazed carrots',group:'Sides',method:'stove',temp:0,prep:8,cook:15,rest:0},
+    {id:'broccoli',name:'Broccoli',group:'Sides',method:'stove',temp:0,prep:5,cook:8,rest:0},
+    {id:'bakedpotatoes',name:'Baked potatoes',group:'Sides',method:'oven',temp:400,prep:5,cook:60,rest:0},
+    {id:'corn',name:'Corn on the cob',group:'Sides',method:'stove',temp:0,prep:5,cook:5,rest:0},
+    {id:'caesar',name:'Caesar salad',group:'Sides',method:'none',temp:0,prep:0,cook:10,rest:0},
+    {id:'salad',name:'Garden salad',group:'Sides',method:'none',temp:0,prep:0,cook:10,rest:0},
+    {id:'brussels',name:'Brussels sprouts',group:'Sides',method:'oven',temp:425,prep:8,cook:25,rest:0},
+    {id:'sweetpotato',name:'Sweet potato casserole',group:'Sides',method:'oven',temp:350,prep:15,cook:35,rest:5},
+    {id:'gravy',name:'Gravy',group:'Sides',method:'stove',temp:0,prep:3,cook:10,rest:0},
+    {id:'cranberry',name:'Cranberry sauce',group:'Sides',method:'stove',temp:0,prep:5,cook:15,rest:60},
+    {id:'rolls',name:'Dinner rolls',group:'Breads',method:'oven',temp:375,prep:10,cook:18,rest:0},
+    {id:'garlicbread',name:'Garlic bread',group:'Breads',method:'oven',temp:400,prep:5,cook:10,rest:0},
+    {id:'applepie',name:'Apple pie',group:'Sweets',method:'oven',temp:400,prep:30,cook:60,rest:120},
+    {id:'brownies',name:'Brownies',group:'Sweets',method:'oven',temp:350,prep:10,cook:30,rest:20}
+  ];
+  var MAX=3;
+  var serve=360;
+  var picked={chicken:true,stuffing:true,greenbeans:true};
+  var byId={};
+  DISHES.forEach(function(d){ byId[d.id]=d; });
+  var countEl=document.getElementById('demoCount');
+  var emptyEl=document.getElementById('demoEmpty');
+  var serveEl=document.getElementById('demoPlanServe');
+  var freeEl=document.getElementById('demoFree');
+
+  function fmtT(mins){
+    var h=Math.floor(mins/60), m=mins%60, hr=h%12;
+    if(hr===0) hr=12;
+    return hr+':'+(m<10?'0':'')+m+' PM';
+  }
+  function fmtDur(m){
+    if(m<60) return m+' min';
+    var h=Math.floor(m/60), r=m%60;
+    return r ? h+' hr '+r+' min' : h+' hr';
+  }
+  function lower(name){ return name.charAt(0).toLowerCase()+name.slice(1); }
+  function methodLabel(d){
+    return d.method==='oven' ? 'Oven '+d.temp+'°' : d.method==='stove' ? 'Stovetop' : 'No cooking';
+  }
+  function pickedIds(){ return DISHES.filter(function(d){ return picked[d.id]; }).map(function(d){ return d.id; }); }
+
+  /* dish picker grid, grouped like the library */
+  var groups=[];
+  DISHES.forEach(function(d){ if(groups.indexOf(d.group)<0) groups.push(d.group); });
+  groups.forEach(function(g){
+    var h=document.createElement('div');
+    h.className='demo-group';
+    h.textContent=g;
+    grid.appendChild(h);
+    DISHES.filter(function(d){ return d.group===g; }).forEach(function(d){
+      var total=d.prep+d.cook+d.rest;
+      var b=document.createElement('button');
+      b.type='button';
+      b.className='pick';
+      b.setAttribute('data-id',d.id);
+      b.setAttribute('aria-pressed','false');
+      b.setAttribute('aria-label',d.name+', '+fmtDur(total)+' total — tap to add or remove it from the plan');
+      b.innerHTML='<img src="assets/'+d.id+'_d.webp" alt="" loading="lazy" /><span class="pk-check" aria-hidden="true">✓</span><span class="pk-body"><b>'+d.name+'</b><span>'+methodLabel(d)+' · '+fmtDur(total)+' total</span></span>';
+      b.addEventListener('click',function(){ toggleDish(d.id); });
+      grid.appendChild(b);
+    });
+  });
+
+  function toggleDish(id){
+    if(picked[id]){ delete picked[id]; }
+    else {
+      if(pickedIds().length>=MAX){
+        if(freeEl){ freeEl.classList.remove('flash'); void freeEl.offsetWidth; freeEl.classList.add('flash'); }
+        return;
+      }
+      picked[id]=true;
+    }
+    render();
+  }
+
+  function buildSteps(){
+    var steps=[];
+    pickedIds().forEach(function(id){
+      var d=byId[id], total=d.prep+d.cook+d.rest, cookStart=serve-d.cook-d.rest;
+      if(d.prep>0) steps.push({t:serve-total,kind:'prep',title:'Prep the '+lower(d.name),detail:fmtDur(d.prep)+' of prep'});
+      var title = d.method==='oven' ? d.name+' goes in the oven'
+                : d.method==='stove' ? d.name+' goes on the stove'
+                : d.name+' comes together';
+      var detail = d.method==='oven' ? 'Oven at '+d.temp+'° · '+fmtDur(d.cook)
+                 : d.method==='stove' ? 'Stovetop · '+fmtDur(d.cook)
+                 : 'No heat · '+fmtDur(d.cook);
+      steps.push({t:cookStart,kind:'cook',id:id,title:title,detail:detail});
+      if(d.rest>0) steps.push({t:serve-d.rest,kind:'rest',title:d.name+' rests',detail:'Off the heat · '+fmtDur(d.rest)});
+    });
+    /* oven clashes: overlapping bakes at different temps get a stagger note —
+       the app warns the same way and never moves a time on its own */
+    var ovens=pickedIds().map(function(id){ return byId[id]; }).filter(function(d){ return d.method==='oven'; });
+    ovens.forEach(function(a){
+      ovens.forEach(function(b){
+        if(a===b) return;
+        var as=serve-a.cook-a.rest, ae=as+a.cook, bs=serve-b.cook-b.rest, be=bs+b.cook;
+        var later = bs>as || (bs===as && ovens.indexOf(b)>ovens.indexOf(a));
+        if(later && a.temp!==b.temp && bs<ae && as<be){
+          steps.forEach(function(s){
+            if(s.kind==='cook' && s.id===b.id && !s.note){
+              s.note='Oven note: the '+lower(a.name)+' is already in at '+a.temp+'° — a second temp ('+b.temp+'°) means staggering this start. The app flags it; it never moves a time on its own.';
+            }
+          });
+        }
+      });
+    });
+    steps.sort(function(x,y){ return x.t-y.t; });
+    steps.push({t:serve,kind:'serve',title:'Dinner is served',detail:'Everything ready together, right on time.'});
+    return steps;
+  }
+
+  function render(){
+    var ids=pickedIds();
+    document.querySelectorAll('.pick').forEach(function(c){
+      var sel=!!picked[c.getAttribute('data-id')];
+      c.classList.toggle('sel',sel);
+      c.classList.toggle('dim',!sel && ids.length>=MAX);
+      c.setAttribute('aria-pressed',sel?'true':'false');
+    });
+    if(countEl) countEl.textContent=ids.length+' of '+MAX+' picked';
+    if(serveEl) serveEl.textContent='for '+fmtT(serve);
+    stepsEl.innerHTML='';
+    if(!ids.length){ if(emptyEl) emptyEl.hidden=false; return; }
+    if(emptyEl) emptyEl.hidden=true;
+    var steps=buildSteps();
+    steps.forEach(function(s){
+      var li=document.createElement('li');
+      li.className='demo-step'+(s.kind==='serve'?' serve':'');
+      var html='<time>'+fmtT(s.t)+'</time><b>'+s.title+'</b><span>'+s.detail+'</span>';
+      if(s.note) html+='<span class="oven-note">'+s.note+'</span>';
+      li.innerHTML=html;
+      stepsEl.appendChild(li);
+    });
+    if(!reduce){
+      var lis=stepsEl.children, n=lis.length, i;
+      for(i=0;i<n;i++) lis[i].classList.add('pre');
+      void stepsEl.offsetWidth; /* reflow so the reveal transitions run */
+      for(i=0;i<n;i++){
+        lis[i].style.transitionDelay=((n-1-i)*0.11)+'s'; /* serve first, then backwards */
+        lis[i].classList.remove('pre');
+      }
+      setTimeout(function(){ for(var k=0;k<n;k++) lis[k].style.transitionDelay=''; }, n*110+650);
+    }
+  }
+
+  document.querySelectorAll('.chip').forEach(function(chip){
+    chip.addEventListener('click',function(){
+      serve=parseInt(chip.getAttribute('data-serve'),10)||360;
+      document.querySelectorAll('.chip').forEach(function(c){
+        var on=c===chip;
+        c.classList.toggle('on',on);
+        c.setAttribute('aria-pressed',on?'true':'false');
+      });
+      render();
+    });
+  });
+  var resetBtn=document.getElementById('demoReset');
+  if(resetBtn) resetBtn.addEventListener('click',function(){ picked={}; render(); });
+  render();
+})();
+</script>
+</body>
+</html>
