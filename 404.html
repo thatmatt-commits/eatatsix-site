@@ -55,6 +55,10 @@ textarea{min-height:84px;resize:vertical}
 .btn[disabled]{opacity:.55;cursor:wait}
 .btn-ghost{background:transparent;color:var(--gold-2);border:1px solid var(--edge-gold);padding:9px 18px;font-weight:600;font-size:15px}
 .btn-block{width:100%;text-align:center;font-size:18px;padding:16px}
+.game-status{font-size:17px;font-weight:600;margin:0 0 6px}
+.game-dish{font-size:20px;margin:0 0 8px}
+.rank-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.rank-btn{min-height:52px}
 .add-row{margin:2px 0 6px}
 .file-label{display:inline-block;cursor:pointer}
 input[type=file]{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
@@ -89,6 +93,29 @@ footer a{color:var(--gold-2)}
       <p class="muted">Setting the table…</p>
     </div>
   </main>
+
+  <!-- Party game card (GAMES step 21): the lightweight
+       join-and-play fallback. Guests are app-first (the
+       native client is the full experience); this card is
+       the no-install floor for Blind Rank the Menu, over
+       the same Realtime channel and message set. The App
+       Clip on-ramp (T3) will deep-link into the app later;
+       this card stays as the browser fallback. -->
+  <section class="card" id="game-card" hidden>
+    <h2>Play along</h2>
+    <p class="help">If your host starts Blind Rank the Menu, you can rank tonight's dishes right here. The Eat at Six app gives guests the full show; this page covers the essentials.</p>
+    <div id="game-join">
+      <label for="game-name">Your name at the table</label>
+      <input type="text" id="game-name" autocomplete="name" placeholder="So the table knows your ranking">
+      <p style="margin-top:12px"><button type="button" class="btn" id="game-join-btn">Join the game</button></p>
+    </div>
+    <div id="game-play" hidden>
+      <p id="game-status" class="game-status"></p>
+      <p id="game-dish" class="game-dish"></p>
+      <div id="game-ranks" class="rank-row"></div>
+      <div id="game-results"></div>
+    </div>
+  </section>
 
   <footer>
     <p>Sent with <a href="https://eatatsix.com/">Eat at Six</a> — dinner, on time.</p>
@@ -421,6 +448,155 @@ function showThanks(d, serve, r){
   window.scrollTo({ top: 0 });
 }
 
+/* ---------- party game: Blind Rank from the browser ----------
+   GAMES step 21, the fallback tier. Guests are APP-FIRST
+   (Mathew's ruling, 2026-12-05): the native in-app guest
+   client is the flagship, and this card is the lightweight
+   join-and-play fallback for the one guest without the
+   app. Same Supabase Realtime channel, same messages as
+   the app (the PartyGameMessage Codable shape: a join is
+   {"join":{"_0":{...player...}}}, a lock is
+   {"submit":{"playerID":...,"payload":"3"}}), B1's core
+   loop only. The host publishes the game's public state
+   as a gameState payload; an unrevealed dish's name is
+   never in it, so there is nothing here to peek at. The
+   App Clip on-ramp (T3) will later deep-link guests into
+   the native client; this card stays the browser floor. */
+function wireGame(code){
+  const card = document.getElementById("game-card");
+  if (!card || !window.WebSocket) return;
+  card.hidden = false;
+  const joinBox = document.getElementById("game-join");
+  const playBox = document.getElementById("game-play");
+  const statusEl = document.getElementById("game-status");
+  const dishEl = document.getElementById("game-dish");
+  const ranksEl = document.getElementById("game-ranks");
+  const resultsEl = document.getElementById("game-results");
+  const nameInput = document.getElementById("game-name");
+  const joinBtn = document.getElementById("game-join-btn");
+
+  const topic = "party-games:" + code;
+  const phxTopic = "realtime:" + topic;
+  let ws = null, ref = 0, heartbeat = null;
+  let myID = null, myName = "";
+  let state = null;
+  const myLocks = {};
+
+  function dishName(id){
+    const d = (state.revealedDishes || []).find(x => x.id === id);
+    return d ? d.name : "";
+  }
+
+  function sendGame(message){
+    ref += 1;
+    ws.send(JSON.stringify({ topic: phxTopic, event: "broadcast",
+      payload: { type: "broadcast", event: "party-game",
+        payload: { topic: topic, event: "party-game", message: message } },
+      ref: String(ref) }));
+  }
+
+  function render(){
+    resultsEl.innerHTML = "";
+    if (!state){
+      statusEl.textContent = "You are in. Waiting for the host to start the game.";
+      dishEl.textContent = "";
+      ranksEl.innerHTML = "";
+      return;
+    }
+    if (state.isRevealed){
+      statusEl.textContent = "The room has spoken.";
+      dishEl.textContent = "";
+      ranksEl.innerHTML = "";
+      let html = state.consensusDishNames.map((n, i) =>
+        "<li>#" + (i + 1) + " " + esc(n) + "</li>").join("");
+      const mine = state.scores ? state.scores[myID] : undefined;
+      resultsEl.innerHTML =
+        "<ol class=\"summary-list\">" + html + "</ol>" +
+        (mine !== undefined ? "<p>Your score: " + mine + "</p>" : "");
+      return;
+    }
+    if (state.flow === "ranking" && state.currentDish){
+      statusEl.textContent = state.lockedCurrentCount + " of " + state.activeCount + " locked in";
+      dishEl.textContent = "On the pass: " + state.currentDish.name;
+      const dishID = state.currentDish.id;
+      const locked = myLocks[dishID];
+      ranksEl.innerHTML = "";
+      for (let r = 1; r <= state.slotCount; r++){
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "btn btn-ghost rank-btn";
+        const usedBy = Object.keys(myLocks).find(k => myLocks[k] === r);
+        b.textContent = usedBy ? "#" + r + ": " + dishName(usedBy) : "Lock into #" + r;
+        b.disabled = !!locked || !!usedBy;
+        b.addEventListener("click", () => {
+          myLocks[dishID] = r;
+          sendGame({ submit: { playerID: myID, payload: String(r) } });
+          render();
+        });
+        ranksEl.appendChild(b);
+      }
+      return;
+    }
+    if (state.flow === "finale"){
+      statusEl.textContent = "The big argument: " + (state.finaleDishName || "the room is deciding");
+    } else {
+      statusEl.textContent = "Blind Rank is starting. Watch the TV.";
+    }
+    dishEl.textContent = "";
+    ranksEl.innerHTML = "";
+  }
+
+  joinBtn.addEventListener("click", () => {
+    const name = nameInput.value.trim();
+    if (!name) { nameInput.focus(); return; }
+    myName = name;
+    myID = "web-" + Math.random().toString(36).slice(2, 10);
+    joinBtn.disabled = true;
+    const url = CONFIG.SUPABASE_URL.replace("https://", "wss://") +
+      "/realtime/v1/websocket?apikey=" + encodeURIComponent(CONFIG.SUPABASE_ANON_KEY) + "&vsn=1.0.0";
+    ws = new WebSocket(url);
+    ws.addEventListener("open", () => {
+      ref += 1;
+      ws.send(JSON.stringify({ topic: phxTopic, event: "phx_join",
+        payload: { config: { broadcast: { ack: false, self: false }, presence: { key: "" } },
+          access_token: CONFIG.SUPABASE_ANON_KEY },
+        ref: String(ref), join_ref: String(ref) }));
+      heartbeat = setInterval(() => {
+        if (ws.readyState === 1){
+          ref += 1;
+          ws.send(JSON.stringify({ topic: "phoenix", event: "heartbeat", payload: {}, ref: String(ref) }));
+        }
+      }, 15000);
+    });
+    ws.addEventListener("message", (ev) => {
+      let f;
+      try { f = JSON.parse(ev.data); } catch (e) { return; }
+      if (f.topic === phxTopic && f.event === "phx_reply" &&
+          f.payload && f.payload.status === "ok"){
+        sendGame({ join: { _0: { id: myID, displayName: myName, isHost: false, role: "playing" } } });
+        joinBox.hidden = true;
+        playBox.hidden = false;
+        render();
+        return;
+      }
+      if (f.event !== "broadcast" || !f.payload || !f.payload.payload) return;
+      const env = f.payload.payload;
+      if (env.topic !== topic || !env.message) return;
+      const gs = env.message.gameState;
+      if (gs && gs.gameID === "blind-rank-the-menu"){
+        try { state = JSON.parse(gs.payload); } catch (e) { return; }
+        render();
+      }
+    });
+    ws.addEventListener("close", () => { if (heartbeat) clearInterval(heartbeat); });
+    ws.addEventListener("error", () => {
+      joinBtn.disabled = false;
+      statusEl.textContent = "";
+      dishEl.textContent = "The game channel did not open. Check your connection and try again.";
+    });
+  });
+}
+
 /* ---------- boot ---------- */
 (async function(){
   if (!configured) { showSoon(); return; }
@@ -430,6 +606,7 @@ function showThanks(d, serve, r){
     const d = await fetchDinner(code);
     if (!d) { showNotFound(); return; }
     showDinner(d);
+    wireGame(code);
   } catch (err) {
     showLoadError();
   }
